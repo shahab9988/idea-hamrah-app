@@ -1,0 +1,4094 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#0F233C">
+  <title>ایده همراه مبلغ و سخنران — نمونه اولیه تعاملی</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+/* =====================================================================
+   ایده همراه مبلغ و سخنران — Design System & Mobile-First RTL Styles
+   Color Palette: Navy (#0F233C), Turquoise (#0E8F8F), Emerald (#115E49),
+                  Warm White (#F5F7F8), Soft Gold (#C9A24B)
+   ===================================================================== */
+
+:root {
+  --navy: #0F233C;
+  --navy-deep: #091729;
+  --navy-soft: #1B3658;
+  --teal: #0E8F8F;
+  --teal-light: #E6F5F5;
+  --teal-dark: #0A6B6B;
+  --emerald: #115E49;
+  --emerald-light: #E7F3EE;
+  --gold: #C9A24B;
+  --gold-soft: #FBF5E6;
+  --gold-dark: #9B7727;
+  --bg: #F3F6F8;
+  --surface: #FFFFFF;
+  --surface-2: #F8FAFB;
+  --border: #E4EAF0;
+  --text: #162435;
+  --text-muted: #5A6B7F;
+  --text-soft: #8594A6;
+  --danger: #C0392B;
+  --danger-bg: #FDECEA;
+  --success: #16805D;
+  --success-bg: #E6F5EF;
+  --warning: #B7791F;
+  --warning-bg: #FEF6E4;
+  --info: #1D64A8;
+  --info-bg: #E9F2FC;
+
+  --radius-xs: 8px;
+  --radius-sm: 12px;
+  --radius-md: 16px;
+  --radius-lg: 22px;
+  --radius-xl: 28px;
+  --radius-pill: 999px;
+
+  --shadow-xs: 0 1px 3px rgba(15, 35, 60, 0.05);
+  --shadow-sm: 0 4px 12px rgba(15, 35, 60, 0.06);
+  --shadow-md: 0 8px 24px rgba(15, 35, 60, 0.09);
+  --shadow-lg: 0 18px 48px rgba(9, 23, 41, 0.18);
+
+  --nav-height: 70px;
+  --header-height: 58px;
+  --font-sans: 'Vazirmatn', 'IRANSansX', 'IRANSans', 'Sahel', 'Tahoma', system-ui, -apple-system, sans-serif;
+  --font-arabic: 'Amiri', 'Vazirmatn', 'Traditional Arabic', 'Tahoma', serif;
+
+  --transition: 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  height: 100%;
+  font-family: var(--font-sans);
+  direction: rtl;
+  text-align: right;
+  color: var(--text);
+  background: var(--bg);
+  font-size: 14px;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+button, input, select, textarea {
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+  direction: rtl;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+
+button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+  outline: 2px solid var(--teal);
+  outline-offset: 2px;
+}
+
+/* ==================== DESKTOP PHONE SHELL ==================== */
+.stage {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background:
+    radial-gradient(circle at 15% 20%, rgba(14, 143, 143, 0.16), transparent 40%),
+    radial-gradient(circle at 85% 80%, rgba(201, 162, 75, 0.14), transparent 40%),
+    linear-gradient(135deg, #0A192D 0%, #102A43 52%, #0C2E2C 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+.stage::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0.055;
+  background-image: url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23C9A24B' stroke-width='0.9'%3E%3Cpolygon points='40,4 50,24 72,24 54,38 61,60 40,46 19,60 26,38 8,24 30,24'/%3E%3Ccircle cx='40' cy='40' r='30' opacity='0.4'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 80px 80px;
+  pointer-events: none;
+}
+
+.desktop-sidebar {
+  position: relative;
+  z-index: 2;
+  width: 300px;
+  margin-left: 36px;
+  color: rgba(255, 255, 255, 0.92);
+  display: none;
+}
+
+.desktop-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.desktop-logo {
+  width: 52px;
+  height: 52px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, var(--gold) 0%, #DFBE71 100%);
+  color: var(--navy-deep);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 24px rgba(201, 162, 75, 0.3);
+}
+
+.desktop-brand h1 {
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.3px;
+  line-height: 1.3;
+}
+
+.desktop-brand p {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.65);
+}
+
+.desktop-desc {
+  font-size: 13px;
+  line-height: 1.9;
+  color: rgba(255, 255, 255, 0.78);
+  margin-bottom: 20px;
+}
+
+.desktop-stats {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.desktop-stat {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 14px;
+  padding: 12px;
+  backdrop-filter: blur(8px);
+}
+
+.desktop-stat strong {
+  display: block;
+  font-size: 18px;
+  color: #E5C77E;
+  font-weight: 800;
+}
+
+.desktop-stat span {
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.desktop-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.desktop-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #fff;
+  font-size: 12.5px;
+  font-weight: 600;
+  transition: var(--transition);
+}
+
+.desktop-btn:hover {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: rgba(201, 162, 75, 0.5);
+}
+
+@media (min-width: 960px) {
+  .desktop-sidebar {
+    display: block;
+  }
+}
+
+.phone-frame {
+  position: relative;
+  z-index: 2;
+  width: 400px;
+  max-width: 100%;
+  height: min(844px, calc(100vh - 48px));
+  background: #0D141C;
+  border-radius: 44px;
+  padding: 10px;
+  box-shadow:
+    0 30px 80px rgba(0, 0, 0, 0.55),
+    0 0 0 1px rgba(255, 255, 255, 0.12),
+    inset 0 0 0 2px #1F2D3D;
+  display: flex;
+  flex-direction: column;
+  transition: var(--transition);
+}
+
+.stage.fullscreen .phone-frame {
+  width: 100%;
+  max-width: 560px;
+  height: calc(100vh - 24px);
+  border-radius: 24px;
+  padding: 0;
+  box-shadow: var(--shadow-lg);
+}
+
+.stage.fullscreen .phone-screen {
+  border-radius: 24px;
+}
+
+.stage.fullscreen .status-bar {
+  display: none;
+}
+
+.stage.fullscreen .desktop-sidebar {
+  display: none;
+}
+
+.floating-restore {
+  position: fixed;
+  top: 16px;
+  left: 16px;
+  z-index: 1200;
+  background: rgba(15, 35, 60, 0.9);
+  color: #fff;
+  padding: 8px 14px;
+  border-radius: var(--radius-pill);
+  font-size: 12px;
+  font-weight: 600;
+  display: none;
+  align-items: center;
+  gap: 6px;
+  box-shadow: var(--shadow-md);
+}
+
+.stage.fullscreen .floating-restore {
+  display: flex;
+}
+
+.phone-screen {
+  position: relative;
+  flex: 1;
+  background: var(--bg);
+  border-radius: 35px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.status-bar {
+  height: 30px;
+  background: var(--navy);
+  color: rgba(255, 255, 255, 0.9);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 22px;
+  font-size: 11px;
+  font-weight: 600;
+  flex-shrink: 0;
+  position: relative;
+}
+
+.status-bar .island {
+  position: absolute;
+  left: 50%;
+  top: 6px;
+  transform: translateX(-50%);
+  width: 82px;
+  height: 18px;
+  background: #070D14;
+  border-radius: 12px;
+}
+
+.status-bar.light {
+  background: var(--surface);
+  color: var(--navy);
+}
+
+.status-icons {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+@media (max-width: 520px) {
+  .stage {
+    padding: 0;
+    background: var(--bg);
+    display: block;
+  }
+  .stage::before { display: none; }
+  .phone-frame {
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    border-radius: 0;
+    padding: 0;
+    box-shadow: none;
+    background: var(--bg);
+  }
+  .phone-screen {
+    border-radius: 0;
+  }
+  .status-bar {
+    display: none;
+  }
+  .floating-restore {
+    display: none !important;
+  }
+}
+
+/* ==================== APP HEADER ==================== */
+.app-header {
+  height: var(--header-height);
+  background: var(--navy);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 14px;
+  flex-shrink: 0;
+  z-index: 20;
+  position: relative;
+}
+
+.app-header.surface {
+  background: var(--surface);
+  color: var(--navy);
+  border-bottom: 1px solid var(--border);
+}
+
+.header-side {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 40px;
+}
+
+.header-title-wrap {
+  text-align: center;
+  flex: 1;
+  min-width: 0;
+}
+
+.header-title {
+  font-size: 15.5px;
+  font-weight: 800;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.header-sub {
+  font-size: 11px;
+  opacity: 0.72;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.icon-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: inherit;
+  transition: var(--transition);
+  position: relative;
+}
+
+.app-header .icon-btn:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.app-header.surface .icon-btn:hover {
+  background: var(--bg);
+}
+
+.icon-btn .badge-dot {
+  position: absolute;
+  top: 7px;
+  left: 7px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--gold);
+  border: 1.5px solid var(--navy);
+}
+
+/* ==================== MAIN SCROLLABLE VIEWPORT ==================== */
+.app-body {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+  scroll-behavior: smooth;
+  padding-bottom: calc(var(--nav-height) + 22px);
+  position: relative;
+}
+
+.app-body::-webkit-scrollbar {
+  width: 4px;
+}
+
+.app-body::-webkit-scrollbar-thumb {
+  background: rgba(15, 35, 60, 0.16);
+  border-radius: 10px;
+}
+
+.view-enter {
+  animation: viewFadeSlide 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes viewFadeSlide {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.pad { padding: 14px 16px; }
+.pad-sm { padding: 10px 16px; }
+.mt-1 { margin-top: 6px; }
+.mt-2 { margin-top: 10px; }
+.mt-3 { margin-top: 14px; }
+.mt-4 { margin-top: 20px; }
+.mb-2 { margin-bottom: 10px; }
+.mb-3 { margin-bottom: 14px; }
+
+/* ==================== BOTTOM NAVIGATION ==================== */
+.bottom-nav {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: var(--nav-height);
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(14px);
+  border-top: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  padding: 6px 4px 10px;
+  z-index: 40;
+  box-shadow: 0 -6px 24px rgba(15, 35, 60, 0.06);
+}
+
+.nav-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  color: var(--text-soft);
+  font-size: 10.5px;
+  font-weight: 600;
+  padding: 4px 2px;
+  border-radius: 14px;
+  transition: var(--transition);
+  position: relative;
+}
+
+.nav-item .nav-icon-wrap {
+  width: 38px;
+  height: 28px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: var(--transition);
+}
+
+.nav-item.active {
+  color: var(--navy);
+  font-weight: 800;
+}
+
+.nav-item.active .nav-icon-wrap {
+  background: var(--teal-light);
+  color: var(--teal-dark);
+}
+
+.nav-item svg {
+  width: 21px;
+  height: 21px;
+}
+
+/* ==================== HERO / DASHBOARD ==================== */
+.hero-banner {
+  background: linear-gradient(155deg, var(--navy) 0%, #15375A 58%, var(--emerald) 100%);
+  color: #fff;
+  padding: 16px 16px 24px;
+  border-radius: 0 0 28px 28px;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-banner::after {
+  content: "";
+  position: absolute;
+  top: -30px;
+  left: -30px;
+  width: 190px;
+  height: 190px;
+  opacity: 0.1;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpolygon points='50,2 62,32 94,32 68,52 78,84 50,64 22,84 32,52 6,32 38,32' fill='none' stroke='%23E5C77E' stroke-width='2'/%3E%3Ccircle cx='50' cy='50' r='44' fill='none' stroke='%23E5C77E' stroke-width='1.2'/%3E%3C/svg%3E");
+  background-size: contain;
+  background-repeat: no-repeat;
+  pointer-events: none;
+}
+
+.hero-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  position: relative;
+  z-index: 1;
+}
+
+.hero-greeting {
+  font-size: 18px;
+  font-weight: 800;
+  line-height: 1.4;
+}
+
+.hero-date {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.8);
+  margin-top: 2px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.hero-occasion-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 12px;
+  padding: 5px 12px;
+  background: rgba(201, 162, 75, 0.2);
+  border: 1px solid rgba(201, 162, 75, 0.45);
+  border-radius: var(--radius-pill);
+  font-size: 11.5px;
+  color: #F4DC9A;
+  font-weight: 600;
+  position: relative;
+  z-index: 1;
+}
+
+.daily-topic-card {
+  margin-top: 14px;
+  background: rgba(255, 255, 255, 0.11);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(10px);
+  border-radius: var(--radius-md);
+  padding: 13px 14px;
+  position: relative;
+  z-index: 1;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.daily-topic-card:hover {
+  background: rgba(255, 255, 255, 0.17);
+}
+
+.daily-topic-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11px;
+  color: #F4DC9A;
+  font-weight: 700;
+  margin-bottom: 5px;
+}
+
+.daily-topic-title {
+  font-size: 14.5px;
+  font-weight: 800;
+  line-height: 1.55;
+  color: #fff;
+}
+
+.daily-topic-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 7px;
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+/* ==================== SECTION HEADERS ==================== */
+.section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.section-title {
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--navy);
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.section-title .dot {
+  width: 6px;
+  height: 16px;
+  border-radius: 4px;
+  background: linear-gradient(180deg, var(--teal), var(--emerald));
+}
+
+.section-link {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--teal-dark);
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+
+/* ==================== QUICK TOOLS GRID ==================== */
+.quick-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+.quick-tile {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 12px 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 6px;
+  box-shadow: var(--shadow-xs);
+  transition: var(--transition);
+}
+
+.quick-tile:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-sm);
+  border-color: rgba(14, 143, 143, 0.35);
+}
+
+.quick-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 13px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.quick-tile span {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--navy);
+  line-height: 1.3;
+}
+
+.ic-teal { background: var(--teal-light); color: var(--teal-dark); }
+.ic-gold { background: var(--gold-soft); color: var(--gold-dark); }
+.ic-emerald { background: var(--emerald-light); color: var(--emerald); }
+.ic-navy { background: #E9EEF4; color: var(--navy); }
+.ic-info { background: var(--info-bg); color: var(--info); }
+.ic-danger { background: var(--danger-bg); color: var(--danger); }
+
+/* ==================== CARDS ==================== */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 14px;
+  box-shadow: var(--shadow-xs);
+  transition: var(--transition);
+}
+
+.card-interactive {
+  cursor: pointer;
+}
+
+.card-interactive:hover {
+  box-shadow: var(--shadow-sm);
+  border-color: rgba(14, 143, 143, 0.35);
+  transform: translateY(-1px);
+}
+
+.card-list {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.h-scroll {
+  display: flex;
+  gap: 11px;
+  overflow-x: auto;
+  padding-bottom: 6px;
+  scrollbar-width: none;
+}
+
+.h-scroll::-webkit-scrollbar { display: none; }
+
+/* ==================== SCRIPTURE / VERSE / HADITH CARDS ==================== */
+.verse-card {
+  background: linear-gradient(145deg, #FBFDFC 0%, #EEF7F5 100%);
+  border: 1px solid #D3E8E3;
+  border-right: 4px solid var(--emerald);
+  border-radius: var(--radius-md);
+  padding: 14px;
+}
+
+.hadith-card {
+  background: linear-gradient(145deg, #FFFCF4 0%, #F9F2DF 100%);
+  border: 1px solid #EADBB6;
+  border-right: 4px solid var(--gold);
+  border-radius: var(--radius-md);
+  padding: 14px;
+}
+
+.arabic-text {
+  font-family: var(--font-arabic);
+  font-size: 18px;
+  line-height: 2;
+  color: var(--navy);
+  text-align: right;
+  font-weight: 500;
+  margin-bottom: 6px;
+}
+
+.trans-text {
+  font-size: 13px;
+  color: var(--text);
+  line-height: 1.8;
+}
+
+.source-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--emerald);
+  background: rgba(17, 94, 73, 0.08);
+  padding: 3px 9px;
+  border-radius: var(--radius-pill);
+}
+
+.hadith-card .source-tag {
+  color: var(--gold-dark);
+  background: rgba(201, 162, 75, 0.16);
+}
+
+.card-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 10px;
+  padding-top: 9px;
+  border-top: 1px dashed rgba(15, 35, 60, 0.1);
+  gap: 6px;
+}
+
+.action-group {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.mini-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 10px;
+  border-radius: var(--radius-pill);
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--text-muted);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  transition: var(--transition);
+}
+
+.mini-btn:hover {
+  background: var(--teal-light);
+  color: var(--teal-dark);
+  border-color: rgba(14, 143, 143, 0.35);
+}
+
+.mini-btn.active {
+  background: var(--gold-soft);
+  color: var(--gold-dark);
+  border-color: rgba(201, 162, 75, 0.5);
+}
+
+.mini-btn.primary {
+  background: var(--navy);
+  color: #fff;
+  border-color: var(--navy);
+}
+
+.mini-btn.primary:hover {
+  background: var(--teal-dark);
+  border-color: var(--teal-dark);
+}
+
+/* ==================== IDEA CARD ==================== */
+.idea-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 14px;
+  box-shadow: var(--shadow-xs);
+  position: relative;
+  overflow: hidden;
+  transition: var(--transition);
+}
+
+.idea-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 4px;
+  background: var(--teal);
+}
+
+.idea-card.gold::before { background: var(--gold); }
+.idea-card.emerald::before { background: var(--emerald); }
+.idea-card.navy::before { background: var(--navy); }
+
+.idea-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-bottom: 7px;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  background: var(--surface-2);
+  color: var(--text-muted);
+  border: 1px solid var(--border);
+}
+
+.badge.teal { background: var(--teal-light); color: var(--teal-dark); border-color: transparent; }
+.badge.emerald { background: var(--emerald-light); color: var(--emerald); border-color: transparent; }
+.badge.gold { background: var(--gold-soft); color: var(--gold-dark); border-color: transparent; }
+.badge.navy { background: #E9EEF4; color: var(--navy); border-color: transparent; }
+.badge.danger { background: var(--danger-bg); color: var(--danger); border-color: transparent; }
+.badge.info { background: var(--info-bg); color: var(--info); border-color: transparent; }
+
+.idea-title {
+  font-size: 14.5px;
+  font-weight: 800;
+  color: var(--navy);
+  line-height: 1.5;
+  margin-bottom: 4px;
+}
+
+.idea-desc {
+  font-size: 12.5px;
+  color: var(--text-muted);
+  line-height: 1.7;
+}
+
+.idea-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  font-size: 11px;
+  color: var(--text-soft);
+  margin-top: 8px;
+}
+
+.idea-meta-row span {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* ==================== SEARCH & CHIPS ==================== */
+.search-box {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.search-box svg {
+  position: absolute;
+  right: 12px;
+  color: var(--text-soft);
+  pointer-events: none;
+}
+
+.search-input {
+  width: 100%;
+  height: 42px;
+  padding: 0 38px 0 34px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  font-size: 13px;
+  color: var(--text);
+  transition: var(--transition);
+}
+
+.search-input:focus {
+  outline: none;
+  border-color: var(--teal);
+  box-shadow: 0 0 0 3px rgba(14, 143, 143, 0.12);
+}
+
+.search-clear {
+  position: absolute;
+  left: 8px;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-soft);
+}
+
+.chips-row {
+  display: flex;
+  gap: 7px;
+  overflow-x: auto;
+  padding: 4px 0;
+  scrollbar-width: none;
+}
+
+.chips-row::-webkit-scrollbar { display: none; }
+
+.chip {
+  flex-shrink: 0;
+  padding: 6px 13px;
+  border-radius: var(--radius-pill);
+  font-size: 12px;
+  font-weight: 600;
+  background: var(--surface);
+  color: var(--text-muted);
+  border: 1px solid var(--border);
+  transition: var(--transition);
+}
+
+.chip.active {
+  background: var(--navy);
+  color: #fff;
+  border-color: var(--navy);
+}
+
+/* ==================== SEGMENTED TABS ==================== */
+.seg-tabs {
+  display: flex;
+  background: #E8EEF3;
+  padding: 3px;
+  border-radius: 13px;
+  gap: 3px;
+}
+
+.seg-tab {
+  flex: 1;
+  padding: 7px 6px;
+  border-radius: 10px;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-align: center;
+  transition: var(--transition);
+}
+
+.seg-tab.active {
+  background: var(--surface);
+  color: var(--navy);
+  box-shadow: var(--shadow-xs);
+}
+
+/* ==================== FORMS & BUTTONS ==================== */
+.field {
+  margin-bottom: 12px;
+}
+
+.field label {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 5px;
+}
+
+.input, .select, .textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  font-size: 13px;
+  transition: var(--transition);
+}
+
+.textarea {
+  min-height: 86px;
+  resize: vertical;
+  line-height: 1.7;
+}
+
+.input:focus, .select:focus, .textarea:focus {
+  outline: none;
+  border-color: var(--teal);
+  box-shadow: 0 0 0 3px rgba(14, 143, 143, 0.12);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 11px 16px;
+  border-radius: 13px;
+  font-size: 13px;
+  font-weight: 700;
+  transition: var(--transition);
+}
+
+.btn-block { width: 100%; }
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--navy) 0%, var(--teal-dark) 100%);
+  color: #fff;
+  box-shadow: 0 4px 14px rgba(15, 35, 60, 0.22);
+}
+
+.btn-primary:hover {
+  filter: brightness(1.06);
+  transform: translateY(-1px);
+}
+
+.btn-teal {
+  background: var(--teal);
+  color: #fff;
+}
+
+.btn-gold {
+  background: linear-gradient(135deg, var(--gold) 0%, #D9B664 100%);
+  color: var(--navy-deep);
+}
+
+.btn-outline {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--navy);
+}
+
+.btn-danger {
+  background: var(--danger-bg);
+  color: var(--danger);
+}
+
+/* ==================== BOTTOM SHEET / MODAL ==================== */
+.sheet-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(9, 23, 41, 0.56);
+  backdrop-filter: blur(3px);
+  z-index: 80;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 220ms ease;
+}
+
+.sheet-backdrop.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.sheet {
+  width: 100%;
+  max-height: 90%;
+  background: var(--surface);
+  border-radius: 26px 26px 0 0;
+  display: flex;
+  flex-direction: column;
+  transform: translateY(100%);
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+  overflow: hidden;
+}
+
+.sheet-backdrop.open .sheet {
+  transform: translateY(0);
+}
+
+.sheet-handle {
+  width: 42px;
+  height: 4px;
+  background: #D0DAE3;
+  border-radius: 4px;
+  margin: 10px auto 4px;
+  flex-shrink: 0;
+}
+
+.sheet-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 16px 12px;
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+}
+
+.sheet-title {
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--navy);
+}
+
+.sheet-body {
+  padding: 14px 16px 22px;
+  overflow-y: auto;
+  flex: 1;
+}
+
+.sheet-footer {
+  padding: 10px 16px 16px;
+  border-top: 1px solid var(--border);
+  background: var(--surface);
+  display: flex;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.detail-block {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  padding: 11px 13px;
+  margin-bottom: 10px;
+}
+
+.detail-block-title {
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--teal-dark);
+  margin-bottom: 5px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.detail-block p, .detail-block li {
+  font-size: 12.5px;
+  color: var(--text);
+  line-height: 1.8;
+}
+
+.detail-block ul {
+  padding-right: 18px;
+}
+
+/* ==================== OCCASION CARDS ==================== */
+.occasion-mini {
+  min-width: 190px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 12px;
+  cursor: pointer;
+  flex-shrink: 0;
+  box-shadow: var(--shadow-xs);
+  transition: var(--transition);
+}
+
+.occasion-mini:hover {
+  border-color: var(--gold);
+  transform: translateY(-2px);
+}
+
+.occasion-mini-date {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--gold-dark);
+  margin-bottom: 4px;
+}
+
+.occasion-mini-title {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--navy);
+  line-height: 1.45;
+}
+
+.occasion-banner {
+  background: linear-gradient(135deg, var(--navy) 0%, #194769 100%);
+  color: #fff;
+  border-radius: var(--radius-md);
+  padding: 14px;
+  margin-bottom: 12px;
+}
+
+/* ==================== CALENDAR ==================== */
+.cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 5px;
+  text-align: center;
+}
+
+.cal-dow {
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--text-soft);
+  padding: 4px 0;
+}
+
+.cal-day {
+  height: 40px;
+  border-radius: 11px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid transparent;
+  position: relative;
+  transition: var(--transition);
+}
+
+.cal-day.empty {
+  background: transparent;
+  pointer-events: none;
+}
+
+.cal-day:hover {
+  border-color: var(--teal);
+}
+
+.cal-day.today {
+  border-color: var(--gold);
+  background: var(--gold-soft);
+  color: var(--navy);
+  font-weight: 800;
+}
+
+.cal-day.selected {
+  background: var(--navy);
+  color: #fff;
+}
+
+.cal-dots {
+  display: flex;
+  gap: 2px;
+  position: absolute;
+  bottom: 4px;
+}
+
+.cal-dot {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--teal);
+}
+
+.cal-dot.occ { background: var(--gold); }
+.cal-day.selected .cal-dot { background: #fff; }
+
+/* ==================== OUTLINE TIMELINE ==================== */
+.outline-step {
+  display: flex;
+  gap: 11px;
+  position: relative;
+  padding-bottom: 13px;
+}
+
+.outline-step::before {
+  content: "";
+  position: absolute;
+  top: 26px;
+  right: 13px;
+  bottom: 0;
+  width: 2px;
+  background: #DCE5EE;
+}
+
+.outline-step:last-child::before { display: none; }
+
+.outline-num {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--navy);
+  color: #fff;
+  font-size: 11.5px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  position: relative;
+  z-index: 1;
+}
+
+.outline-num.gold { background: var(--gold); color: var(--navy-deep); }
+.outline-num.teal { background: var(--teal); }
+.outline-num.emerald { background: var(--emerald); }
+
+.outline-content {
+  flex: 1;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  padding: 10px 12px;
+}
+
+.outline-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 3px;
+}
+
+.outline-title {
+  font-size: 12.5px;
+  font-weight: 800;
+  color: var(--navy);
+}
+
+.outline-time {
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--teal-dark);
+  background: var(--teal-light);
+  padding: 2px 7px;
+  border-radius: var(--radius-pill);
+}
+
+/* ==================== MENU LIST (MORE TAB) ==================== */
+.menu-group-title {
+  font-size: 11.5px;
+  font-weight: 800;
+  color: var(--text-soft);
+  margin: 14px 4px 6px;
+}
+
+.menu-list {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.menu-row {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--border);
+  text-align: right;
+  transition: var(--transition);
+}
+
+.menu-row:last-child { border-bottom: none; }
+.menu-row:hover { background: var(--surface-2); }
+
+.menu-row-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.menu-row-body { flex: 1; min-width: 0; }
+.menu-row-title { font-size: 13px; font-weight: 700; color: var(--navy); }
+.menu-row-sub { font-size: 11px; color: var(--text-soft); }
+.menu-row-arrow { color: var(--text-soft); flex-shrink: 0; }
+
+/* ==================== CHECKLIST ==================== */
+.check-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 12px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.check-item.done {
+  background: var(--emerald-light);
+  border-color: #B7DEC9;
+}
+
+.check-box {
+  width: 20px;
+  height: 20px;
+  border-radius: 6px;
+  border: 2px solid #BCC8D4;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 2px;
+  color: #fff;
+  transition: var(--transition);
+}
+
+.check-item.done .check-box {
+  background: var(--emerald);
+  border-color: var(--emerald);
+}
+
+.check-item.done .check-label {
+  text-decoration: line-through;
+  color: var(--emerald);
+}
+
+/* ==================== PROGRESS BAR ==================== */
+.progress-track {
+  height: 8px;
+  background: #E4EAF0;
+  border-radius: var(--radius-pill);
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--teal), var(--emerald));
+  border-radius: var(--radius-pill);
+  transition: width 320ms ease;
+}
+
+/* ==================== EMPTY / LOADING / TOAST ==================== */
+.empty-state {
+  text-align: center;
+  padding: 34px 20px;
+  color: var(--text-soft);
+}
+
+.empty-icon {
+  width: 56px;
+  height: 56px;
+  margin: 0 auto 12px;
+  border-radius: 18px;
+  background: #EBF0F5;
+  color: var(--text-soft);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.empty-state h4 {
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--navy);
+  margin-bottom: 4px;
+}
+
+.empty-state p {
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.shimmer-box {
+  height: 76px;
+  border-radius: 14px;
+  background: linear-gradient(90deg, #EDF1F5 25%, #F8FAFC 50%, #EDF1F5 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.2s infinite;
+  margin-bottom: 10px;
+}
+
+@keyframes shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+.toast {
+  position: absolute;
+  bottom: calc(var(--nav-height) + 14px);
+  left: 50%;
+  transform: translateX(-50%) translateY(16px);
+  background: var(--navy-deep);
+  color: #fff;
+  padding: 9px 16px;
+  border-radius: var(--radius-pill);
+  font-size: 12px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  box-shadow: var(--shadow-md);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 120;
+  white-space: nowrap;
+  max-width: 90%;
+  transition: all 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+.toast.success { background: var(--emerald); }
+.toast.error { background: var(--danger); }
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.stat-pill {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 11px;
+  text-align: center;
+}
+
+.stat-pill strong {
+  display: block;
+  font-size: 19px;
+  font-weight: 800;
+  color: var(--navy);
+}
+
+.stat-pill span {
+  font-size: 11px;
+  color: var(--text-soft);
+}
+
+.package-card {
+  background: linear-gradient(135deg, #102844 0%, #154E59 100%);
+  color: #fff;
+  border-radius: var(--radius-md);
+  padding: 15px;
+  position: relative;
+  overflow: hidden;
+}
+
+.package-card::after {
+  content: "";
+  position: absolute;
+  left: -20px;
+  bottom: -20px;
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  background: rgba(201, 162, 75, 0.16);
+}
+
+.time-bar-seg {
+  height: 10px;
+  display: flex;
+  border-radius: 99px;
+  overflow: hidden;
+  gap: 2px;
+  margin: 8px 0;
+}
+
+.disclaimer-note {
+  background: var(--warning-bg);
+  border: 1px solid #F0D9A8;
+  color: #7D5413;
+  border-radius: 11px;
+  padding: 8px 11px;
+  font-size: 11.5px;
+  line-height: 1.6;
+}
+
+.divider {
+  height: 1px;
+  background: var(--border);
+  margin: 12px 0;
+}
+
+.range-input {
+  width: 100%;
+  accent-color: var(--teal);
+}
+
+  </style>
+</head>
+<body>
+  <button id="restore-frame-btn" class="floating-restore" type="button">بازگشت به قاب موبایل</button>
+
+  <div id="stage" class="stage">
+    <aside class="desktop-sidebar">
+      <div class="desktop-brand">
+        <div class="desktop-logo">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.7.5 1 1.3 1 2.1V17h6v-.2c0-.8.3-1.6 1-2.1A7 7 0 0 0 12 2z"/></svg>
+        </div>
+        <div>
+          <h1>ایده همراه مبلغ و سخنران</h1>
+          <p>نمونه اولیه تعاملی (نسخه ۱.۰)</p>
+        </div>
+      </div>
+      <p class="desktop-desc">
+        دستیار جامع طراحی سخنرانی، ایده‌پردازی منبر، دسترسی به آیات و روایات مستند، برنامه‌ریزی تقویم تبلیغی و ابزارهای کاربردی مبلغان دینی و فرهنگی.
+      </p>
+      <div class="desktop-stats">
+        <div class="desktop-stat"><strong>۱۴+</strong><span>ایده سخنرانی</span></div>
+        <div class="desktop-stat"><strong>۸</strong><span>مناسبت کامل</span></div>
+        <div class="desktop-stat"><strong>۳۲</strong><span>آیه و حدیث مستند</span></div>
+        <div class="desktop-stat"><strong id="stat-bm">۳</strong><span>ذخیره‌شده شما</span></div>
+      </div>
+      <div class="desktop-controls">
+        <button id="toggle-frame-btn" class="desktop-btn" type="button">تغییر حالت نمایش (قاب / تمام‌صفحه)</button>
+        <button id="reset-data-btn" class="desktop-btn" type="button">بازنشانی داده‌های نمونه</button>
+      </div>
+    </aside>
+
+    <main class="phone-frame" aria-label="شبیه‌ساز اپلیکیشن موبایل ایده همراه">
+      <div class="phone-screen">
+        <div id="status-bar" class="status-bar">
+          <span>۰۹:۴۱</span>
+          <span class="island"></span>
+          <span class="status-icons">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 18a2 2 0 1 1 0 4 2 2 0 0 1 0-4zm-4.9-2.8a7 7 0 0 1 9.8 0l1.4-1.4a9 9 0 0 0-12.6 0l1.4 1.4zm-2.8-2.8a11 11 0 0 1 15.4 0l1.4-1.4a13 13 0 0 0-18.2 0l1.4 1.4z"/></svg>
+            <svg width="16" height="12" viewBox="0 0 24 14" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="1" y="1" width="19" height="12" rx="2.5"/><rect x="3.5" y="3.5" width="12" height="7" rx="1" fill="currentColor" stroke="none"/><path d="M22 4.5v5" stroke-linecap="round"/></svg>
+          </span>
+        </div>
+
+        <header id="app-header" class="app-header"></header>
+
+        <section id="app-body" class="app-body" role="main"></section>
+
+        <nav id="bottom-nav" class="bottom-nav" aria-label="منوی اصلی اپلیکیشن"></nav>
+
+        <div id="sheet-backdrop" class="sheet-backdrop" role="dialog" aria-modal="true">
+          <div class="sheet">
+            <div class="sheet-handle"></div>
+            <div class="sheet-header">
+              <h2 id="sheet-title" class="sheet-title">جزئیات</h2>
+              <button class="icon-btn" onclick="App.closeSheet()" aria-label="بستن" style="color:var(--text-muted);">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+              </button>
+            </div>
+            <div id="sheet-body" class="sheet-body"></div>
+            <div id="sheet-footer" class="sheet-footer"></div>
+          </div>
+        </div>
+
+        <div id="app-toast" class="toast" role="status" aria-live="polite"></div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+/* =====================================================================
+   ایده همراه مبلغ و سخنران — Verified Sample Dataset
+   Note on reliability: All Quranic verses include exact Surah:Ayah citations.
+   All Hadiths cite well-known classical sources (نهج‌البلاغه، الکافی، تحف‌العقول، etc.).
+   Where narration chain needs checking by specialists, a clear status note is shown.
+   ===================================================================== */
+
+const APP_DATA = {
+  meta: {
+    appName: 'ایده همراه مبلغ و سخنران',
+    version: '1.0.0-prototype',
+    todayJalali: 'سه‌شنبه ۹ دی ۱۴۰۵',
+    todayHijri: '۲۰ جمادی‌الثانی ۱۴۴۸',
+    todayOccasion: 'ولادت باسعادت حضرت فاطمه زهرا (س) و روز مادر',
+    dailyIdeaId: 'idea-1',
+    dailyTip: 'پنج دقیقه ابتدایی منبر را با یک پرسش واقعی از زندگی مخاطب آغاز کنید؛ ذهن شنونده وقتی «مسئله» را لمس کند، با اشتیاق منتظر «پاسخ» قرآن و عترت می‌ماند.'
+  },
+
+  ideas: [
+    {
+      id: 'idea-1',
+      title: 'کرامت زن در مکتب زهرا (س): فراتر از کلیشه‌ها',
+      category: 'خانواده و سبک زندگی',
+      tags: ['فاطمیه و کوثر', 'بانوان', 'موضوع روز'],
+      color: 'gold',
+      audience: 'عموم مردم، خانواده‌ها و دانشجویان',
+      difficulty: 'متوسط',
+      duration: '۲۵ تا ۳۵ دقیقه',
+      summary: 'بررسی الگوی فعال، عالِم و انسان‌ساز حضرت زهرا (س) و پاسخ به دوگانه‌های غلط میان حضور اجتماعی و محوریت خانواده.',
+      axis: 'هویت اصیل زن مسلمان و تعادل میان علم، عبادت، خانه و اجتماع',
+      angle: 'به‌جای تمرکز صرف بر جنبه‌های سنتی یا رنج‌ها، از خطبه فدکیه به‌عنوان یک متن عقلانی، سیاسی و تربیتی آغاز کنید.',
+      hookQuestion: 'آیا واقعاً باید میان «مادر خوب بودن» و «انسان اثرگذار در جامعه بودن» یکی را انتخاب کرد؟',
+      interactiveQuestions: [
+        'اولین تصویری که با شنیدن نام «زن موفق» به ذهن شما می‌آید چیست؟',
+        'اگر بخواهیم یک ویژگی مدیریتی از خانه حضرت زهرا (س) را به خانواده امروز بیاوریم، چه ویژگی‌ای است؟'
+      ],
+      verses: ['سوره کوثر، آیه ۱ تا ۳', 'سوره نحل، آیه ۹۷: مَنْ عَمِلَ صَالِحًا مِنْ ذَكَرٍ أَوْ أُنْثَىٰ...'],
+      hadiths: ['«أَنَّهَا رُوحِي الَّتِي بَيْنَ جَنْبَيَّ» — بحارالأنوار، ج ۴۳، ص ۵۴ (نقل مشهور از پیامبر اکرم ص)'],
+      intro: 'در دنیای امروز، بسیاری از زنان میان دو فشار متضاد گیر کرده‌اند: یا احساس می‌کنند برای ارزشمند بودن باید خانه را فراموش کنند، یا تصور می‌شود نقش خانوادگی مانع رشد فکری است. سیره حضرت زهرا (س) این دوگانه را از ریشه باطل می‌کند.',
+      conclusion: 'وقتی قرآن می‌فرماید «إِنَّا أَعْطَيْنَاكَ الْكَوْثَرَ»، پاسخ به تحقیر زن و بی‌فرزندی را با معرفی یک بانو می‌دهد که سرچشمه خیر کثیر در تاریخ شد. الگوگیری از زهرا (س) یعنی احیای عزت‌نفس، علم‌آموزی و مهرورزی هم‌زمان.'
+    },
+    {
+      id: 'idea-2',
+      title: 'چگونه با اضطراب آینده کنار بیاییم؟ نسخه آرامش قرآنی',
+      category: 'موضوعات روز و اجتماعی',
+      tags: ['روانشناسی دینی', 'جوانان', 'آرامش'],
+      color: 'teal',
+      audience: 'جوانان، دانشجویان و عموم مردم',
+      difficulty: 'ساده',
+      duration: '۲۰ تا ۳۰ دقیقه',
+      summary: 'تحلیل ریشه اضطراب در عصر مقایسه و ارائه سه راهکار عملی قرآنی برای رسیدن به طمأنینه قلب.',
+      axis: 'تفاوت توکل فعال با بی‌تفاوتی و نقش یاد خدا در تنظیم ذهن',
+      angle: 'شروع با یک مقایسه کوتاه میان «اضطراب ناشی از شبکه‌های اجتماعی» و مفهوم «طمأنینه» در قرآن.',
+      hookQuestion: 'چرا با وجود امکانات بیشتر از نسل‌های قبل، احساس ناامنی و نگرانی از فردا در بین ما بیشتر شده است؟',
+      interactiveQuestions: [
+        'بیشترین چیزی که در طول هفته ذهن شما را به آینده مشغول می‌کند چیست؟',
+        'چه تفاوتی میان «برنامه‌ریزی برای فردا» و «نگرانی فلج‌کننده برای فردا» وجود دارد؟'
+      ],
+      verses: ['سوره رعد، آیه ۲۸: أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ', 'سوره طلاق، آیه ۳: وَمَنْ يَتَوَكَّلْ عَلَى اللَّهِ فَهُوَ حَسْبُهُ'],
+      hadiths: ['امام علی (ع): «لا تَحْمِلْ هَمَّ يَوْمِكَ الَّذِي لَمْ يَأْتِ عَلَى يَوْمِكَ الَّذِي قَدْ أَتَى» — نهج‌البلاغه، نامه ۳۱ (مفهوم: بار غم نیامده را بر امروز مگذار؛ روایت نزدیک به مضمون)'],
+      intro: 'آدمی در طول روز بیش از ده‌ها پیام هشداردهنده درباره اقتصاد، آینده شغلی و مقایسه زندگی دیگران می‌بیند. قرآن درمان این زخم را نه در فرار از واقعیت، بلکه در تغییر تکیه‌گاه قلب می‌داند.',
+      conclusion: 'توکل به معنای نشستن و دست روی دست گذاشتن نیست؛ بلکه یعنی بهترین تلاش را امروز انجام دهی و نتیجه را به کسی بسپاری که از خودت به تو مهربان‌تر است.'
+    },
+    {
+      id: 'idea-3',
+      title: 'خدا کجاست وقتی من رنج می‌کشم؟ (پاسخ به مسئله شر)',
+      category: 'اعتقادی و کلامی',
+      tags: ['شبهه‌محور', 'چالشی', 'دانشجویان'],
+      color: 'navy',
+      audience: 'دانشجویان، جوانان و مخاطبان دانشگاهی',
+      difficulty: 'پیشرفته',
+      duration: '۳۰ تا ۴۰ دقیقه',
+      summary: 'گفت‌وگوی صادقانه و عقلانی درباره فلسفه رنج و بلا، بدون شعارزدگی و با تکیه بر آموزه‌های قرآن و نهج‌البلاغه.',
+      axis: 'رنج به‌عنوان بستر شکوفایی، آزمون و درک عمیق‌تر معنای زندگی',
+      angle: 'پذیرش احساس سختیِ مخاطب پیش از ارائه پاسخ کلامی؛ همدلی مقدمه اقناع است.',
+      hookQuestion: 'اگر قرار بود در این دنیا هیچ سختی، خطا و رنجی نباشد، آیا صبر، ایثار، شجاعت و بخشش اصلاً معنایی داشت؟',
+      interactiveQuestions: [
+        'مهم‌ترین درسی که زندگی به شما آموخته، در روزهای راحتی بوده یا در روزهای سختی؟'
+      ],
+      verses: ['سوره بلد، آیه ۴: لَقَدْ خَلَقْنَا الْإِنْسَانَ فِي كَبَدٍ', 'سوره بقره، آیه ۱۵۵'],
+      hadiths: ['امام صادق (ع) درباره صبر و رشد مؤمن در برابر ابتلائات — الکافی، ج ۲، ص ۹۱'],
+      intro: 'شاید سنگین‌ترین پرسش فلسفی که در دل بسیاری از جوانان جوانه می‌زند همین باشد: «اگر خدا هست و مهربان است، پس چرا این‌همه درد؟» دین نه تنها از این پرسش نمی‌ترسد، بلکه عمیق‌ترین پاسخ را به آن می‌دهد.',
+      conclusion: 'خداوند جهان را برای رشد انسان آفرید، نه صرفاً برای آسایش بی‌دغدغه؛ و هرگز رنجی را بدون ظرفیت تحمل و پاداش جبران‌کننده بر دوش بنده نمی‌گذارد.'
+    },
+    {
+      id: 'idea-4',
+      title: 'اخلاق دیجیتال: اگر پیامبر (ص) امروز گوشی هوشمند داشتند...',
+      category: 'اخلاقی و تربیتی',
+      tags: ['فضای مجازی', 'نوجوانان', 'نو و خلاقانه'],
+      color: 'emerald',
+      audience: 'نوجوانان، جوانان و خانواده‌ها',
+      difficulty: 'ساده',
+      duration: '۲۰ تا ۲۵ دقیقه',
+      summary: 'بازخوانی قواعد غیبت، تجسس، حق‌الناس و امانت‌داری در شبکه‌های اجتماعی با زبانی ملموس و جذاب.',
+      axis: 'گناه و ثواب دیجیتال تفاوتی با دنیای واقعی ندارد',
+      angle: 'به‌جای نهی کلی از فضای مجازی، سه «قانون طلایی یک کاربر مؤمن» معرفی کنید.',
+      hookQuestion: 'اگر تمام کامنت‌ها، استوری‌ها و فورواردهای یک سال اخیر ما روی پرده مسجد پخش شود، از کدام‌یک شرمنده می‌شویم؟',
+      interactiveQuestions: [
+        'به نظر شما رایج‌ترین «حق‌الناس» که امروز بدون توجه انجام می‌دهیم چیست؟',
+        'قبل از ارسال یک خبر جنجالی، چند ثانیه به راستی یا دروغ بودن آن فکر می‌کنیم؟'
+      ],
+      verses: ['سوره حجرات، آیه ۶: إِنْ جَاءَكُمْ فَاسِقٌ بِنَبَإٍ فَتَبَيَّنُوا', 'سوره اسراء، آیه ۳۶: إِنَّ السَّمْعَ وَالْبَصَرَ وَالْفُؤَادَ كُلُّ أُولَٰئِكَ كَانَ عَنْهُ مَسْئُولًا'],
+      hadiths: ['امام علی (ع): «أُوصِيكُمَا... وَقَوْلَ الْحَقِّ» و نکوهش شتاب در قضاوت — نهج‌البلاغه، نامه ۴۷ و حکمت‌ها'],
+      intro: 'یک کلیک ساده می‌تواند آبروی یک خانواده را ببرد یا دلی را شاد کند. در قرآن هیچ فرقی میان تهمتی که با زبان گفته می‌شود و تهمتی که با انگشت روی صفحه‌نمایش تایپ می‌شود وجود ندارد.',
+      conclusion: 'بیایید امشب یک پیمان کوچک ببندیم: هیچ خبری را بدون تحقیق بازنشر نکنیم و هیچ سخنی را پشت صفحه موبایل نگوییم که جرئت گفتنش در برابر پیامبر (ص) را نداریم.'
+    },
+    {
+      id: 'idea-5',
+      title: 'مهارت گفت‌وگو در خانواده: از شنیدن تا فهمیدن',
+      category: 'خانواده و سبک زندگی',
+      tags: ['تربیت فرزند', 'همسرداری', 'کاربردی'],
+      color: 'teal',
+      audience: 'والدین، زوج‌های جوان و خانواده‌ها',
+      difficulty: 'متوسط',
+      duration: '۲۵ دقیقه',
+      summary: 'چرا بسیاری از تنش‌های خانگی نه از بی‌مهری، بلکه از بلد نبودنِ «شنیدن فعال» و لحن گفت‌وگو سرچشمه می‌گیرد.',
+      axis: 'سیره نبوی در گفت‌وگوی محترمانه و پرهیز از تحقیر و سرزنش',
+      angle: 'تمرین عملی روی صحنه: مقایسه دو مدل جمله در پاسخ به اشتباه فرزند یا همسر.',
+      hookQuestion: 'آخرین باری که حرف کسی در خانه را تا پایان گوش دادید، بدون اینکه در ذهن‌تان دنبال پاسخ یا دفاع باشید، کی بود؟',
+      interactiveQuestions: [
+        'در خانه شما، چه چیزی بیش از همه گفت‌وگو را متوقف می‌کند؟'
+      ],
+      verses: ['سوره اسراء، آیه ۵۳: وَقُلْ لِعِبَادِي يَقُولُوا الَّتِي هِيَ أَحْسَنُ', 'سوره روم، آیه ۲۱'],
+      hadiths: ['امام علی (ع): «حُسْنُ السُّؤَالِ نِصْفُ الْعِلْمِ» و سفارش به مدارا با خانواده — نهج‌البلاغه، نامه ۳۱'],
+      intro: 'بسیاری از دیوارهای بلند میان والدین و فرزندان، آجر به آجر با «پاسخ‌های عجولانه»، «مقایسه‌ها» و «سرزنش‌های کوچک» ساخته شده‌اند.',
+      conclusion: 'قرآن نمی‌گوید فقط حرف حق بزنید؛ می‌گوید «بهترین لحن و بهترین واژه» را انتخاب کنید. تغییر لحن در خانه، معجزه صلح و مودت است.'
+    },
+    {
+      id: 'idea-6',
+      title: 'آیا دین مانع پیشرفت و لذت است؟ بازخوانی مفهوم زهد',
+      category: 'جوانان و نوجوانان',
+      tags: ['شبهه‌محور', 'سبک زندگی', 'جوانان'],
+      color: 'gold',
+      audience: 'جوانان، نوجوانان و دانشجویان',
+      difficulty: 'متوسط',
+      duration: '۲۵ دقیقه',
+      summary: 'اصلاح تصور غلط درباره غم‌گرا بودن دین و معرفی زهد به‌معنای «آزاد بودن از اسارت دنیا»، نه فقر و انزوا.',
+      axis: 'دنیا مزرعه رشد است و مؤمن اهل شادی سالم و زندگی آباد است',
+      angle: 'روایت نهج‌البلاغه درباره این‌که «زهد این نیست که مالک چیزی نباشی، بلکه این است که چیزی مالک تو نباشد».',
+      hookQuestion: 'اگر ثروتمندترین و شادترین فرد شهر هم مؤمن‌ترین باشد، آیا در منطق اسلام ایرادی دارد؟',
+      interactiveQuestions: [
+        'به نظر شما مرز میان «استفاده از دنیا» و «اسیر دنیا شدن» کجاست؟'
+      ],
+      verses: ['سوره اعراف، آیه ۳۲: قُلْ مَنْ حَرَّمَ زِينَةَ اللَّهِ الَّتِي أَخْرَجَ لِعِبَادِهِ وَالطَّيِّبَاتِ مِنَ الرِّزْقِ'],
+      hadiths: ['امام علی (ع): «الزُّهْدُ كُلُّهُ بَيْنَ كَلِمَتَيْنِ مِنَ الْقُرْآنِ...» — نهج‌البلاغه، حکمت ۴۳۹'],
+      intro: 'گاهی آن‌قدر از سختی و ترک دنیا حرف زده‌ایم که جوان تصور می‌کند مؤمن باید همیشه غمگین و دست‌خالی باشد. حال آنکه قرآن با قاطعیت می‌پرسد: چه کسی نعمت‌های پاک خدا را حرام کرده است؟',
+      conclusion: 'دین نیامده که رنگ زندگی را بگیرد؛ آمده که به ما بیاموزد سوارِ کشتی دنیا باشیم، نه اینکه غرقِ آن شویم.'
+    },
+    {
+      id: 'idea-7',
+      title: 'هنر «بخشش خود» و امید به بازگشت در ماه توبه',
+      category: 'اخلاقی و تربیتی',
+      tags: ['توبه', 'امیدآفرینی', 'عمومی'],
+      color: 'emerald',
+      audience: 'عموم مردم و جوانان',
+      difficulty: 'ساده',
+      duration: '۲۰ تا ۳۰ دقیقه',
+      summary: 'درمان ناامیدی ناشی از تکرار گناه و تفاوت شرم سازنده با یأس ویرانگر از رحمت الهی.',
+      axis: 'یأس از رحمت خدا بزرگ‌تر از گناهان گذشته است',
+      angle: 'تمرکز بر لطافت جمله قرآنی «یَا عِبَادِی» در سوره زمر آیه ۵۳: حتی گناهکاران را هم «بندگان من» صدا می‌زند!',
+      hookQuestion: 'اگر هزار بار توبه کردی و دوباره شکستی، آیا باز هم اجازه داری در خانه خدا را بزنی؟',
+      interactiveQuestions: [
+        'چه چیزی معمولاً باعث می‌شود انسان پس از یک اشتباه، کلاً از اصلاح خود ناامید شود؟'
+      ],
+      verses: ['سوره زمر، آیه ۵۳: قُلْ يَا عِبَادِيَ الَّذِينَ أَسْرَفُوا عَلَىٰ أَنْفُسِهِمْ لَا تَقْنَطُوا مِنْ رَحْمَةِ اللَّهِ'],
+      hadiths: ['امام باقر (ع): «التَّائِبُ مِنَ الذَّنْبِ كَمَنْ لَا ذَنْبَ لَهُ» — الکافی، ج ۲، ص ۴۳۵'],
+      intro: 'شیطان دو تله دارد: قبل از گناه می‌گوید «خدا بخشنده است، انجام بده» و بعد از گناه می‌گوید «خدا تو را نمی‌بخشد، دیگر برنگرد». در برابر تله دوم، سوره زمر پرچم امید را بالا می‌برد.',
+      conclusion: 'تا نفس می‌کشیم، هیچ درِ بازگشتی بسته نشده است. امشب به‌جای سرزنش فلج‌کننده، یک قدم کوچک و صادقانه به سمت خدا برداریم.'
+    },
+    {
+      id: 'idea-8',
+      title: 'عدالت یا تساوی؟ نگاهی دقیق به فلسفه احکام اسلامی',
+      category: 'اعتقادی و کلامی',
+      tags: ['شبهه‌محور', 'دانشجویان', 'فقه و کلام'],
+      color: 'navy',
+      audience: 'دانشجویان، مخاطبان دانشگاهی و حوزوی',
+      difficulty: 'پیشرفته',
+      duration: '۳۵ دقیقه',
+      summary: 'تبیین تفاوت عدالت (قرار دادن هر چیز در جای خود) و تساوی (یکسان‌سازی بی‌توجه به تفاوت‌ها) در احکام اجتماعی و اقتصادی.',
+      axis: 'تفاوت در نقش، به معنای تفاوت در ارزش انسانی نیست',
+      angle: 'استفاده از مثال تیم فوتبال یا ارکستر موسیقی: نقش متفاوت، اما ارزش و احترام یکسان.',
+      hookQuestion: 'اگر یک پزشک به دو بیمار با دو بیماری متفاوت، دقیقاً یک نسخه بدهد، آیا این عدالت است یا بی‌عدالتی؟',
+      interactiveQuestions: [
+        'در چه مواردی تساوی عین عدالت است و در چه مواردی تساوی ظلم محسوب می‌شود؟'
+      ],
+      verses: ['سوره حجرات، آیه ۱۳: إِنَّ أَكْرَمَكُمْ عِنْدَ اللَّهِ أَتْقَاكُمْ'],
+      hadiths: ['امام علی (ع): «الْعَدْلُ يَضَعُ الْأُمُورَ مَوَاضِعَهَا» — نهج‌البلاغه، حکمت ۴۳۷'],
+      intro: 'بخش بزرگی از شبهات معاصر درباره اسلام، ناشی از خلط میان دو واژه «تساوی» و «عدالت» است. نگاه دقیق به معیار کرامت در قرآن نشان می‌دهد برتری انسانی تنها به تقواست.',
+      conclusion: 'شناخت فلسفه احکام، ما را از دفاع انفعالی به تبیین منطقی و مستدل می‌رساند.'
+    },
+    {
+      id: 'idea-9',
+      title: 'عبادت بی‌اثر؟ راز نمازهایی که ما را تغییر می‌دهند',
+      category: 'اخلاقی و تربیتی',
+      tags: ['نماز', 'نوجوانان و جوانان', 'کاربردی'],
+      color: 'teal',
+      audience: 'عموم مردم، جوانان و نوجوانان',
+      difficulty: 'ساده',
+      duration: '۲۰ دقیقه',
+      summary: 'بررسی این سؤال واقعی که «چرا برخی نماز می‌خوانیم اما اخلاقمان بهتر نمی‌شود؟» و معرفی سه کلید حضور قلب.',
+      axis: 'نماز یک تمرین روزانه برای مراقبت از زبان، نگاه و رفتار است',
+      angle: 'آرام کردن سرعت گفتار در نماز و انتخاب یک جمله در هر رکعت برای تمرکز آگاهانه.',
+      hookQuestion: 'چرا نماز در قرآن هم «ذکر» نامیده شده و هم «بازدارنده از فحشا و منکر»؟',
+      interactiveQuestions: [
+        'معمولاً در کدام بخش از نماز بیشترین پراکندگی ذهن را تجربه می‌کنید؟'
+      ],
+      verses: ['سوره عنکبوت، آیه ۴۵: إِنَّ الصَّلَاةَ تَنْهَىٰ عَنِ الْفَحْشَاءِ وَالْمُنْكَرِ', 'سوره طه، آیه ۱۴'],
+      hadiths: ['پیامبر اکرم (ص): «لَيْسَ لَكَ مِنْ صَلَاتِكَ إِلَّا مَا أَقْبَلْتَ عَلَيْهِ» — میزان الحکمه / بحارالأنوار (مضمون مشهور درباره حضور قلب)'],
+      intro: 'همانند یک داروی مؤثر، اگر نماز صرفاً با عادت و سرعت خوانده شود، تأثیر تربیتی‌اش کم‌رنگ می‌شود. حضور قلب، روح نماز است.',
+      conclusion: 'لازم نیست یک‌شبه عارف شویم؛ کافی است از فردا فقط دو دقیقه قبل از نماز، تلفن همراه را کنار بگذاریم و آگاهانه بگوییم «الله اکبر».'
+    },
+    {
+      id: 'idea-10',
+      title: 'مهدویت به‌عنوان امید سازنده، نه انتظار منفعل',
+      category: 'اعتقادی و کلامی',
+      tags: ['مهدویت', 'نیمه شعبان', 'امیدآفرینی'],
+      color: 'gold',
+      audience: 'جوانان، دانشجویان و عموم مردم',
+      difficulty: 'متوسط',
+      duration: '۳۰ دقیقه',
+      summary: 'بازخوانی مفهوم انتظار فرج به‌عنوان «بهترین عبادت» و تبدیل آن به مسئولیت‌پذیری اجتماعی و اصلاح محیط زندگی.',
+      axis: 'منتظر واقعی منتظر نمی‌ماند که دنیا خوب شود؛ خودش بخشی از خوب شدن است',
+      angle: 'مقایسه مسافر منتظر در ایستگاه قطار با سربازی که برای آمدن فرمانده آماده می‌شود.',
+      hookQuestion: 'اگر امام زمان (عج) همین امروز به شهر ما بیایند، اولین رفتاری که از ما می‌پسندند چیست؟',
+      interactiveQuestions: [
+        'به نظر شما تفاوت «انتظار امیدوارانه» با «ناامیدی از زمان حال» در رفتار یک فرد چیست؟'
+      ],
+      verses: ['سوره انبیاء، آیه ۱۰۵: أَنَّ الْأَرْضَ يَرِثُهَا عِبَادِيَ الصَّالِحُونَ', 'سوره قصص، آیه ۵'],
+      hadiths: ['پیامبر اکرم (ص): «أَفْضَلُ الْعِبَادَةِ انْتِظَارُ الْفَرَجِ» — تحف‌العقول، ص ۳۷ (و بحارالأنوار)'],
+      intro: 'انتظار یکی از زیباترین نظریه‌های امید در تاریخ اندیشه است. اما اگر به‌جای حرکت و اصلاح، بهانه‌ای برای بی‌تفاوتی شود، روح خودش را از دست می‌دهد.',
+      conclusion: 'منتظر واقعی از خانواده و محل کار خودش شروع می‌کند: راستگویی، کمک به همسایه، عدالت‌ورزی و علم‌آموزی.'
+    },
+    {
+      id: 'idea-11',
+      title: 'قرض، انفاق و گره‌گشایی: اقتصادِ مهربانی در محله ما',
+      category: 'موضوعات روز و اجتماعی',
+      tags: ['مسائل معیشتی', 'مسجد محور', 'کاربردی'],
+      color: 'emerald',
+      audience: 'عموم مردم، هیئت‌امنای مساجد و خیرین',
+      difficulty: 'ساده',
+      duration: '۲۵ دقیقه',
+      summary: 'احیای فرهنگ قرض‌الحسنه و مواسات بدون تحقیر نیازمند در شرایط اقتصادی معاصر.',
+      axis: 'آبرو‌داری در کمک به نیازمند مهم‌تر از مبلغ کمک است',
+      angle: 'پیشنهاد یک اقدام عملی فوری در پایان منبر: راه‌اندازی صندوق همیاری کوچک محله یا گروه حمایتی.',
+      hookQuestion: 'چرا در اسلام پاداش «قرض دادن» گاهی بالاتر از «صدقه دادن» ذکر شده است؟',
+      interactiveQuestions: [
+        'بزرگ‌ترین مانع برای این‌که فرهنگ قرض‌الحسنه در میان خانواده‌ها رواج یابد چیست؟'
+      ],
+      verses: ['سوره حدید، آیه ۱۱: مَنْ ذَا الَّذِي يُقْرِضُ اللَّهَ قَرْضًا حَسَنًا فَيُضَاعِفَهُ لَهُ'],
+      hadiths: ['امام صادق (ع): «الْقَرْضُ الْحَسَنُ» و تأکید بر کرامت مؤمن — الکافی، ج ۴، ص ۳۳'],
+      intro: 'دین در سختی‌های اقتصادی مردم، تماشاگر نمی‌ماند. یکی از زیباترین مفاهیم قرآن این است که کمک به برادر دینی را «قرض به خدا» می‌نامد.',
+      conclusion: 'اگر هر مسجد و محله فقط گره یک خانواده آبرومند را بدون دوربین و منت باز کند، چهره شهر ما سراسر مهر و اعتماد خواهد شد.'
+    },
+    {
+      id: 'idea-12',
+      title: 'قدرت عادت‌های کوچک در ساختن ایمان پایدار',
+      category: 'جوانان و نوجوانان',
+      tags: ['نوجوانان', 'رشد فردی', 'نو و خلاقانه'],
+      color: 'teal',
+      audience: 'نوجوانان، جوانان و مربیان فرهنگی',
+      difficulty: 'ساده',
+      duration: '۱۵ تا ۲۰ دقیقه',
+      summary: 'پیوند دانش مدرن درباره عادت‌سازی با روایت نبوی «أَحَبُّ الْأَعْمَالِ إِلَى اللَّهِ أَدْوَمُهَا وَإِنْ قَلَّ».',
+      axis: 'پیوستگی در عمل کوچک بهتر از هیجان‌های مقطعی و ناپایدار است',
+      angle: 'معرفی چالش ۴۰ روزه با یک عمل ۲ دقیقه‌ای (یک صفحه قرآن، یک صلوات آگاهانه یا یک تشکر روزانه).',
+      hookQuestion: 'چرا بسیاری از تصمیم‌های معنوی شب‌های قدر یا محرم، فقط دو هفته دوام می‌آورند؟',
+      interactiveQuestions: [
+        'یک کار خوب بسیار کوچک که بتوانید هر روز بدون بهانه انجامش دهید چیست؟'
+      ],
+      verses: ['سوره انشراح، آیه ۷: فَإِذَا فَرَغْتَ فَانْصَبْ'],
+      hadiths: ['پیامبر اکرم (ص): «أَحَبُّ الْأَعْمَالِ إِلَى اللَّهِ أَدْوَمُهَا وَإِنْ قَلَّ» — میزان الحکمه، ج ۶ (نقل مشهور در مصادر روایی)'],
+      intro: 'بسیاری از ما منتظر انگیزه‌های بزرگ هستیم تا تغییر کنیم، اما ایمان مثل ساختن یک باغ است؛ با آبیاری‌های کوچک و پیوسته سبز می‌شود، نه یک سیلاب یک‌روزه.',
+      conclusion: 'عمل کوچک و همیشگی، شخصیت می‌سازد. از همین امروز یک عادت ساده دو دقیقه‌ای انتخاب کنید.'
+    },
+    {
+      id: 'idea-13',
+      title: 'حسینی زیستن در زندگی روزمره: فراتر از ایام عزاداری',
+      category: 'مناسبتی و مذهبی',
+      tags: ['محرم', 'عاشورا', 'اجتماعی'],
+      color: 'navy',
+      audience: 'عموم مردم، هیئات مذهبی و جوانان',
+      difficulty: 'متوسط',
+      duration: '۳۰ دقیقه',
+      summary: 'پیوند میان معرفت عاشورا با آزادگی، انصاف، دفاع از حق و ادب در زندگی روزانه.',
+      axis: 'پیام عاشورا یک سبک زندگی است: «إِنَّمَا خَرَجْتُ لِطَلَبِ الْإِصْلَاحِ»',
+      angle: 'مرور سه شاخص عملی برای سنجش حسینی بودن ما در محل کار و خانه.',
+      hookQuestion: 'اگر یار امام حسین (ع) بودن فقط به اشک محدود نشود، در معامله، رانندگی و برخورد با همسایه چه شکلی دارد؟',
+      interactiveQuestions: [
+        'کدام ویژگی یاران عاشورا برای دنیای امروز ما بیشترین ضرورت را دارد؟'
+      ],
+      verses: ['سوره فجر، آیه ۲۷ تا ۳۰: يَا أَيَّتُهَا النَّفْسُ الْمُطْمَئِنَّةُ'],
+      hadiths: ['امام حسین (ع): «إِنَّمَا خَرَجْتُ لِطَلَبِ الْإِصْلَاحِ فِي أُمَّةِ جَدِّي» — بحارالأنوار، ج ۴۴، ص ۳۲۹'],
+      intro: 'اشک بر حسین (ع) چشم را می‌شوید، اما مکتب حسین (ع) جامعه را می‌سازد. او هدف حرکتش را یک واژه اعلام کرد: اصلاح.',
+      conclusion: 'از خودمان بپرسیم: امروز با حضور من، یک رفتار یا یک محیط در اطرافم «اصلاح» شده است؟'
+    },
+    {
+      id: 'idea-14',
+      title: 'مدیریت زبان و هنر سکوتِ هوشمندانه',
+      category: 'اخلاقی و تربیتی',
+      tags: ['اخلاق فردی', 'عمومی', 'سبک زندگی'],
+      color: 'gold',
+      audience: 'عموم مردم، خانواده‌ها و نوجوانان',
+      difficulty: 'ساده',
+      duration: '۲۰ دقیقه',
+      summary: 'چگونه سکوت به‌موقع و سخن سنجیده، آبرو، روابط و آرامش روانی انسان را بیمه می‌کند.',
+      axis: 'زبان آینه عقل است؛ سه فیلتر پیش از هر سخن: آیا راست است؟ آیا سودمند است؟ آیا زمانش مناسب است؟',
+      angle: 'ارائه کارت سه‌فیلتری سقراطی-اسلامی برای تصمیم‌گیری پیش از سخن گفتن.',
+      hookQuestion: 'در یک هفته گذشته، چند بار از سخن گفتن پشیمان شدید و چند بار از سکوت؟',
+      interactiveQuestions: [
+        'در جمع‌های خانوادگی، معمولاً چه نوع شوخی‌هایی ناخواسته دل می‌شکنند؟'
+      ],
+      verses: ['سوره ق، آیه ۱۸: مَا يَلْفِظُ مِنْ قَوْلٍ إِلَّا لَدَيْهِ رَقِيبٌ عَتِيدٌ'],
+      hadiths: ['امام علی (ع): «الْمَرْءُ مَخْبُوءٌ تَحْتَ لِسَانِهِ» — نهج‌البلاغه، حکمت ۱۴۸ و ۳۹۲'],
+      intro: 'زخم شمشیر التیام می‌یابد اما زخم زبان گاهی یک عمر باقی می‌ماند. بخش بزرگی از کدورت‌های ما از حرف‌هایی است که حتی نیازی به گفتنشان نبود.',
+      conclusion: 'هرگاه خواستیم درباره دیگران قضاوت کنیم، سه ثانیه مکث کنیم و بپرسیم: اگر این حرف درباره خودم گفته می‌شد چه حسی داشتم؟'
+    }
+  ],
+
+  occasions: [
+    {
+      id: 'occ-1',
+      title: 'ولادت حضرت فاطمه زهرا (س) و روز مادر',
+      dateLabel: '۲۰ جمادی‌الثانی',
+      calendarType: 'قمری',
+      category: 'ولادت‌ها و شهادت‌های اهل‌بیت (ع)',
+      intro: 'سالروز ولادت پربرکت بانوی دو عالم، حضرت فاطمه زهرا (س)، یادآور جایگاه بی‌نظیر زن، مادر، همسر و بانوی فرهیخته در تمدن اسلامی است.',
+      importance: 'این مناسبت فرصتی طلایی برای بازخوانی الگوی زن مسلمان و تکریم عملی مادران در کانون خانواده است.',
+      topics: [
+        'الگوی مدیریتی و عاطفی خانه فاطمی',
+        'خوانش اجتماعی و عقلانی خطبه فدکیه',
+        'تعادل میان رشد علمی و نقش مادری',
+        'آیین تکریم والدین در سیره اهل‌بیت (ع)'
+      ],
+      creativeIdeas: [
+        'اجرای گفت‌وگوی کوتاه با مادران موفق محله پیش از منبر',
+        'ارسال پیامک یا کارت سپاس‌گذاری دست‌نویس به مادران توسط حاضران در پایان جلسه'
+      ],
+      verses: ['سوره کوثر، آیه ۱ تا ۳', 'سوره انسان، آیه ۸ و ۹ (درباره اطعام مسکین و یتیم)'],
+      hadiths: ['«فَاطِمَةُ بَضْعَةٌ مِنِّي، فَمَنْ أَغْضَبَهَا أَغْضَبَنِي» — نقل مشهور در منابع شیعه و سنی از پیامبر اکرم (ص)'],
+      story: 'ماجرای انفاق افطاری سه شب متوالی به مسکین، یتیم و اسیر که در شأن نزول سوره انسان یاد شده است (منبع تفسیری مشهور، مجمع‌البیان ذیل سوره انسان).',
+      questions: ['در خانواده امروز، چگونه می‌توانیم جایگاه عاطفی مادر را بدون کلیشه‌زدگی احیا کنیم؟'],
+      outline: ['مقدمه با طرح مسئله دوگانه‌های غلط درباره زن (۵ دقیقه)', 'تبیین سوره کوثر (۷ دقیقه)', 'معرفی ۳ ویژگی الگویی خانه فاطمی (۱۲ دقیقه)', 'جمع‌بندی و پیشنهاد عمل سپاس‌گذاری (۴ دقیقه)'],
+      activity: 'پویش «یک تماس، یک سپاس»: تشویق مخاطبان به قدردانی صوتی یا حضوری از مادران و بانوان خانواده.'
+    },
+    {
+      id: 'occ-2',
+      title: 'نیمه شعبان و ولادت حضرت مهدی (عج)',
+      dateLabel: '۱۵ شعبان',
+      calendarType: 'قمری',
+      category: 'ولادت‌ها و شهادت‌های اهل‌بیت (ع)',
+      intro: 'بزرگ‌ترین عید امید و عدالت‌خواهی در فرهنگ اسلامی که نویدبخش پیروزی نهایی حق و استقرار صلح و کرامت انسانی است.',
+      importance: 'تقویت امید اجتماعی در برابر یأس معاصر و تبیین وظایف منتظران در اصلاح فرد و جامعه.',
+      topics: ['انتظار فعال در برابر انتظار منفعل', 'نشانه‌های جامعه منتظر', 'مهدویت و عدالت اجتماعی', 'امیدآفرینی برای نوجوانان'],
+      creativeIdeas: ['برگزاری ایستگاه پرسش‌وپاسخ «اگر امروز امام را می‌دیدم چه می‌گفتم؟»'],
+      verses: ['سوره قصص، آیه ۵', 'سوره انبیاء، آیه ۱۰۵'],
+      hadiths: ['«أَفْضَلُ الْعِبَادَةِ انْتِظَارُ الْفَرَجِ» — تحف‌العقول، ص ۳۷'],
+      story: 'حکایت دلبستگی و اهتمام عالمان به اصلاح کار مردم به‌عنوان گامی در مسیر خشنودی حضرت حجت (عج).',
+      questions: ['چه عادتی را اگر ترک کنیم، یک قدم به معیارهای منتظر واقعی نزدیک‌تر می‌شویم؟'],
+      outline: ['آغاز با تصویرسازی آینده روشن (۴ دقیقه)', 'تفاوت انتظار منفعل و فعال (۱۰ دقیقه)', 'سه اقدام روزانه منتظر (۱۰ دقیقه)', 'دعای فرج جمعی (۳ دقیقه)'],
+      activity: 'برپایی موکب کتاب و گفت‌وگوی کوتاه مهدوی ویژه نوجوانان و جوانان.'
+    },
+    {
+      id: 'occ-3',
+      title: 'آغاز ماه مبارک رمضان و بهار قرآن',
+      dateLabel: '۱ رمضان',
+      calendarType: 'قمری',
+      category: 'مناسبت‌های ماه‌های قمری',
+      intro: 'ورود به ماه میهمانی خدا، تمرین خودسازی، انس با قرآن کریم، و بازگشت به سادگی و همدلی با نیازمندان.',
+      importance: 'بهترین فرصت سالانه برای تغییر عادت‌های فردی و احیای معنویت خانوادگی.',
+      topics: ['چگونه از رمضان بهترین برداشت را داشته باشیم؟', 'روزه فراتر از گرسنگی', 'انس عملی با قرآن در ۳۰ روز', 'همدلی و افطاری ساده'],
+      creativeIdeas: ['توزیع برگه «برنامه شخصی ۳۰ روزه رمضان» با ۳ هدف کوچک و قابل اندازه‌گیری'],
+      verses: ['سوره بقره، آیه ۱۸۳ و ۱۸۵'],
+      hadiths: ['خطبه شعبانیه پیامبر اکرم (ص) — عیون أخبار الرضا، ج ۱، ص ۲۹۵'],
+      story: 'سیره پیامبر اکرم (ص) در گشاده‌دستی و تلاوت قرآن در ماه رمضان.',
+      questions: ['در پایان رمضان امسال، دوست دارید چه یک صفت خوب در شما تثبیت شده باشد؟'],
+      outline: ['استقبال از میهمانی خدا (۴ دقیقه)', 'سه محور خطبه شعبانیه (۱۲ دقیقه)', 'برنامه عملی یک‌روزه (۶ دقیقه)', 'مناجات کوتاه (۳ دقیقه)'],
+      activity: 'تشكیل حلقه خانوادگی تدبر در یک آیه کوتاه در وقت افطار.'
+    },
+    {
+      id: 'occ-4',
+      title: 'عاشورای حسینی و قیام امام حسین (ع)',
+      dateLabel: '۱۰ محرم',
+      calendarType: 'قمری',
+      category: 'ولادت‌ها و شهادت‌های اهل‌بیت (ع)',
+      intro: 'اوج فداکاری، آزادگی و دفاع از حقیقت در تاریخ اسلام؛ قیامی که نه فقط برای یک روز، بلکه برای تمام عصرها پیام دارد.',
+      importance: 'بازخوانی معیارهای حق‌طلبی، بصیرت، ادب، غیرت دینی و اصلاح‌گری.',
+      topics: ['هدف اصلاح در کلام امام حسین (ع)', 'وفاداری و بصیرت یاران عاشورا', 'پیام آزادگی و عزت‌نفس', 'مواجهه با ظلم و بی‌تفاوتی'],
+      creativeIdeas: ['روایت‌گری دقیق و مستند یک مقطع تاریخی با پرهیز از نقل‌های نامطمئن'],
+      verses: ['سوره فجر، آیه ۲۷ تا ۳۰', 'سوره صف، آیه ۱۰ و ۱۱'],
+      hadiths: ['«إِنَّمَا خَرَجْتُ لِطَلَبِ الْإِصْلَاحِ فِي أُمَّةِ جَدِّي» — بحارالأنوار، ج ۴۴، ص ۳۲۹'],
+      story: 'ماجرای توبه و بازگشت آزادانه حرّ بن یزید ریاحی در روز عاشورا — یکی از ماندگارترین درس‌های تاریخ درباره امکان بازگشت حتی در آخرین لحظه.',
+      questions: ['چرا امام حسین (ع) تا آخرین لحظه باب گفت‌وگو و نصیحت را باز گذاشت؟'],
+      outline: ['بازخوانی جمله محوری عاشورا (۵ دقیقه)', 'تحلیل دو شاخص اصلی یاران (۱۲ دقیقه)', 'مقتل/ذکر مستند کوتاه (۱۰ دقیقه)', 'دعا و عهد با مکتب حسینی (۳ دقیقه)'],
+      activity: 'پویش اکرام و نذر آب یا بسته غذایی ساده برای خانواده‌های کم‌برخوردار.'
+    },
+    {
+      id: 'occ-5',
+      title: 'عید غدیر خم و روز امامت و ولایت',
+      dateLabel: '۱۸ ذی‌الحجه',
+      calendarType: 'قمری',
+      category: 'ولادت‌ها و شهادت‌های اهل‌بیت (ع)',
+      intro: 'سالروز اکمال دین و اتمام نعمت در سرزمین غدیر خم و معرفی امام علی (ع) به‌عنوان ادامه مسیر هدایت و عدالت.',
+      importance: 'تبیین فلسفه امامت، الگوی حکومت عادلانه و گسترش سنت اطعام و عقد اخوت.',
+      topics: ['چرا غدیر برای همیشه زنده است؟', 'حکمرانی و عدالت در نهج‌البلاغه', 'احیای سنت عقد اخوت و دوستی مؤمنانه'],
+      creativeIdeas: ['برگزاری آیین صمیمانه «پیمان برادری و آشتی» در جمع مسجد یا خانواده'],
+      verses: ['سوره مائده، آیه ۳ و ۶۷'],
+      hadiths: ['«مَنْ كُنْتُ مَوْلَاهُ فَهَٰذَا عَلِيٌّ مَوْلَاهُ» — متواتر در منابع معتبر اسلامی'],
+      story: 'فرمان مشهور امام علی (ع) به مالک اشتر درباره تکریم همه انسان‌ها: «همانا مردم دو دسته‌اند: یا برادر دینی تو هستند یا در آفرینش همانند تو» (نهج‌البلاغه، نامه ۵۳).',
+      questions: ['اگر بخواهیم امروز «اخوت غدیری» را در محله‌مان نشان دهیم، بهترین اقدام چیست؟'],
+      outline: ['زمینه تاریخی غدیر (۵ دقیقه)', 'پیام مدیریتی و انسانی ولایت (۱۲ دقیقه)', 'سنت اطعام و مودت (۵ دقیقه)'],
+      activity: 'طراحی ایستگاه تبریک، اطعام ساده و هدیه کتاب‌های کوتاه نهج‌البلاغه.'
+    },
+    {
+      id: 'occ-6',
+      title: 'عید نوروز و آغاز سال نو شمسی',
+      dateLabel: '۱ فروردین',
+      calendarType: 'شمسی',
+      category: 'مناسبت‌های ملی و تاریخی',
+      intro: 'آیین کهن ایرانی برای بزرگداشت تحول طبیعت که با فرهنگ اسلامی در صله‌رحم، پاکیزگی، نو شدن و دعا گره خورده است.',
+      importance: 'تلفیق هوشمندانه هویت ملی و معنویت دینی در یکی از مهم‌ترین فرصت‌های دیدوبازدید خانوادگی.',
+      topics: ['تحول دل همراه با تحول طبیعت', 'آداب صله‌رحم و کدورت‌زدایی', 'شکرگزاری و برنامه‌ریزی سال جدید'],
+      creativeIdeas: ['پیشنهاد «سه هدف معنوی و سه هدف اخلاقی» در دفترچه سال نو'],
+      verses: ['سوره روم، آیه ۵۰ (آثار رحمت خدا در زنده کردن زمین)'],
+      hadiths: ['سفارش‌های فراوان به صله‌رحم و گره‌گشایی از نزدیکان — الکافی، ج ۲، ص ۱۵۰'],
+      story: 'دعای مشهور تحویل سال «یا مقلب القلوب والابصار» که اوج هماهنگی فطرت ایرانی با توحید اسلامی است.',
+      questions: ['چه یک کینه قدیمی را می‌توانیم همین هفته پیش از دیدار نوروزی کنار بگذاریم؟'],
+      outline: ['معنای تحول قلب (۴ دقیقه)', 'آداب دینی صله‌رحم (۱۰ دقیقه)', 'دعای سال نو و توصیه عملی (۶ دقیقه)'],
+      activity: 'سفره مهربانی و دیدار از سالمندان و خانواده‌های تنها.'
+    },
+    {
+      id: 'occ-7',
+      title: 'روز جوان و ولادت حضرت علی‌اکبر (ع)',
+      dateLabel: '۱۱ شعبان',
+      calendarType: 'قمری',
+      category: 'مناسبت‌های مرتبط با جوانان و نوجوانان',
+      intro: 'بزرگداشت فصل پویایی، شجاعت، آرمان‌خواهی و نشاط معنوی جوانان در الگوگیری از شبیه‌ترین فرد به پیامبر (ص).',
+      importance: 'برقراری پیوند صمیمی و بی‌واسطه میان مسجد/مبلغان و نسل جوان.',
+      topics: ['جوانی؛ سرمایه تکرارنشدنی', 'شجاعت در حق‌گویی و انتخاب مسیر', 'مهارت تصمیم‌گیری در عصر اطلاعات'],
+      creativeIdeas: ['منبر تعاملی به سبک «سؤال و جواب آزاد» با جوانان و دادن تریبون به خودشان'],
+      verses: ['سوره کهف، آیه ۱۳: إِنَّهُمْ فِتْيَةٌ آمَنُوا بِرَبِّهِمْ وَزِدْنَاهُمْ هُدًى'],
+      hadiths: ['«مَا مِنْ شَابٍّ يَتُوبُ إِلَّا...» و تأکید بر ارزشمندی جوانی — بحارالأنوار / مصادر اخلاقی'],
+      story: 'گفت‌وگوی ماندگار حضرت علی‌اکبر (ع) با پدر در مسیر کربلا: «آیا ما بر حق نیستیم؟ پس از مرگ باکی نداریم!» (منبع تاریخی مقتل، بحارالأنوار ج ۴۴).',
+      questions: ['یک جمله نصیحت که جوانان امروز واقعاً دوست ندارند بشنوند چیست؟'],
+      outline: ['شروع پرانرژی با احترام به پرسش‌های نسل نو (۴ دقیقه)', 'اصحاب کهف و ویژگی جوانان مؤمن (۱۰ دقیقه)', 'سه توصیه کوتاه برای انتخاب آینده (۸ دقیقه)'],
+      activity: 'برگزاری نشست گفت‌وگو با نخبگان و کارآفرینان جوان محله.'
+    },
+    {
+      id: 'occ-8',
+      title: 'روز خانواده و تکریم بازنشستگان',
+      dateLabel: '۲۵ ذی‌الحجه',
+      calendarType: 'قمری',
+      category: 'مناسبت‌های ویژه خانواده و تربیت',
+      intro: 'یادآور نزول سوره انسان و ارج‌نهادن به نهاد مقدس خانواده به‌عنوان نخستین مدرسه تربیت عاطفی، فکری و معنوی.',
+      importance: 'تقویت پیوند بین نسلی و ترویج فرهنگ احترام به پدر، مادر و بزرگان فامیل.',
+      topics: ['خانواده امن، پناهگاه آرامش', 'تکریم سالمندان در آموزه‌های اسلامی', 'مدیریت اختلافات نسلی با محبت'],
+      creativeIdeas: ['دعوت از سه نسل یک خانواده (پدربزرگ، پدر، نوه) برای خاطره‌گویی کوتاه'],
+      verses: ['سوره روم، آیه ۲۱', 'سوره اسراء، آیه ۲۳ (احسان به والدین)'],
+      hadiths: ['پیامبر اکرم (ص): «مَا بُنِيَ بِنَاءٌ فِي الْإِسْلَامِ أَحَبَّ إِلَى اللَّهِ عَزَّ وَجَلَّ مِنَ التَّزْوِيجِ» — الکافی، ج ۵، ص ۳۲۸'],
+      story: 'احترام پیامبر اکرم (ص) به بزرگان قوم و تأکید بر اینکه برکت خانه در وجود سالمندان است.',
+      questions: ['چگونه می‌توانیم از تجربه پدربزرگ‌ها و مادربزرگ‌ها بدون تحمیل، در تربیت بچه‌ها بهره ببریم؟'],
+      outline: ['جایگاه آرامش در سوره روم (۵ دقیقه)', 'پنج عادت کوچک که خانه را گرم‌تر می‌کند (۱۲ دقیقه)', 'قدردانی از بزرگان (۴ دقیقه)'],
+      activity: 'پویش «یک عصرانه خانوادگی بدون گوشی همراه».'
+    }
+  ],
+
+  verses: [
+    { id: 'v1', topic: 'آرامش', arabic: 'أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ', trans: 'آگاه باشید که تنها با یاد خدا دل‌ها آرام می‌گیرد.', ref: 'سوره رعد، آیه ۲۸' },
+    { id: 'v2', topic: 'امید و توبه', arabic: 'قُلْ يَا عِبَادِيَ الَّذِينَ أَسْرَفُوا عَلَىٰ أَنْفُسِهِمْ لَا تَقْنَطُوا مِنْ رَحْمَةِ اللَّهِ', trans: 'بگو: ای بندگان من که بر خود اسراف و ستم کرده‌اید، از رحمت خدا ناامید نشوید.', ref: 'سوره زمر، آیه ۵۳' },
+    { id: 'v3', topic: 'توکل', arabic: 'وَمَنْ يَتَوَكَّلْ عَلَى اللَّهِ فَهُوَ حَسْبُهُ', trans: 'و هر که بر خدا توکل کند، خدا برای او کافی است.', ref: 'سوره طلاق، آیه ۳' },
+    { id: 'v4', topic: 'اخلاق و ادب', arabic: 'وَقُلْ لِعِبَادِي يَقُولُوا الَّتِي هِيَ أَحْسَنُ', trans: 'و به بندگانم بگو سخنی بگویند که بهترین باشد.', ref: 'سوره اسراء، آیه ۵۳' },
+    { id: 'v5', topic: 'خانواده', arabic: 'وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُمْ مِنْ أَنْفُسِكُمْ أَزْوَاجًا لِتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُمْ مَوَدَّةً وَرَحْمَةً', trans: 'و از نشانه‌های او این است که از جنس خودتان همسرانی برای شما آفرید تا در کنار آنان آرامش یابید و میان شما دوستی و مهربانی نهاد.', ref: 'سوره روم، آیه ۲۱' },
+    { id: 'v6', topic: 'کرامت انسان', arabic: 'إِنَّ أَكْرَمَكُمْ عِنْدَ اللَّهِ أَتْقَاكُمْ', trans: 'به‌درستی که گرامی‌ترین شما نزد خدا، با تقواترین شماست.', ref: 'سوره حجرات، آیه ۱۳' },
+    { id: 'v7', topic: 'دقت در اخبار', arabic: 'إِنْ جَاءَكُمْ فَاسِقٌ بِنَبَإٍ فَتَبَيَّنُوا', trans: 'اگر فاسقی خبری برای شما آورد، درباره آن تحقیق کنید.', ref: 'سوره حجرات، آیه ۶' },
+    { id: 'v8', topic: 'صبر و امید', arabic: 'فَإِنَّ مَعَ الْعُسْرِ يُسْرًا * إِنَّ مَعَ الْعُسْرِ يُسْرًا', trans: 'همانا با هر دشواری، آسانی هست؛ بی‌گمان با هر دشواری، آسانی هست.', ref: 'سوره شرح، آیه ۵ و ۶' },
+    { id: 'v9', topic: 'نماز', arabic: 'إِنَّ الصَّلَاةَ تَنْهَىٰ عَنِ الْفَحْشَاءِ وَالْمُنْكَرِ', trans: 'همانا نماز از کارهای زشت و ناپسند باز می‌دارد.', ref: 'سوره عنکبوت، آیه ۴۵' },
+    { id: 'v10', topic: 'انفاق', arabic: 'مَنْ ذَا الَّذِي يُقْرِضُ اللَّهَ قَرْضًا حَسَنًا فَيُضَاعِفَهُ لَهُ', trans: 'کیست که به خدا قرضی نیکو دهد تا آن را برای او چند برابر کند؟', ref: 'سوره حدید، آیه ۱۱' },
+    { id: 'v11', topic: 'جوانان', arabic: 'إِنَّهُمْ فِتْيَةٌ آمَنُوا بِرَبِّهِمْ وَزِدْنَاهُمْ هُدًى', trans: 'آنان جوانانی بودند که به پروردگارشان ایمان آوردند و ما بر هدایتشان افزودیم.', ref: 'سوره کهف، آیه ۱۳' },
+    { id: 'v12', topic: 'آینده و مهدویت', arabic: 'وَلَقَدْ كَتَبْنَا فِي الزَّبُورِ مِنْ بَعْدِ الذِّكْرِ أَنَّ الْأَرْضَ يَرِثُهَا عِبَادِيَ الصَّالِحُونَ', trans: 'در زبور پس از تورات نوشتیم که زمین را بندگان شایسته من به ارث خواهند برد.', ref: 'سوره انبیاء، آیه ۱۰۵' },
+    { id: 'v13', topic: 'والدین', arabic: 'وَبِالْوَالِدَيْنِ إِحْسَانًا', trans: 'و به پدر و مادر نیکی کنید.', ref: 'سوره اسراء، آیه ۲۳' },
+    { id: 'v14', topic: 'مسئولیت', arabic: 'إِنَّ السَّمْعَ وَالْبَصَرَ وَالْفُؤَادَ كُلُّ أُولَٰئِكَ كَانَ عَنْهُ مَسْئُولًا', trans: 'همانا گوش و چشم و دل، همه مورد بازخواست قرار خواهند گرفت.', ref: 'سوره اسراء، آیه ۳۶' },
+    { id: 'v15', topic: 'تغییر اجتماعی', arabic: 'إِنَّ اللَّهَ لَا يُغَيِّرُ مَا بِقَوْمٍ حَتَّىٰ يُغَيِّرُوا مَا بِأَنْفُسِهِمْ', trans: 'خداوند سرنوشت هیچ قومی را تغییر نمی‌دهد مگر آنکه آنان آنچه را در خود دارند تغییر دهند.', ref: 'سوره رعد، آیه ۱۱' },
+    { id: 'v16', topic: 'تبلیغ نیکو', arabic: 'ادْعُ إِلَىٰ سَبِيلِ رَبِّكَ بِالْحِكْمَةِ وَالْمَوْعِظَةِ الْحَسَنَةِ', trans: 'با حکمت و اندرز نیکو به راه پروردگارت دعوت کن.', ref: 'سوره نحل، آیه ۱۲۵' }
+  ],
+
+  hadiths: [
+    { id: 'h1', topic: 'کرامت انسان', arabic: 'النَّاسُ صِنْفَانِ: إِمَّا أَخٌ لَكَ فِي الدِّينِ، وَإِمَّا نَظِيرٌ لَكَ فِي الْخَلْقِ', trans: 'مردم دو دسته‌اند: یا برادر دینی تو هستند، یا در آفرینش همانند تو.', speaker: 'امام علی (ع)', ref: 'نهج‌البلاغه، نامه ۵۳ (عهدنامه مالک اشتر)', status: 'معتبر و مشهور' },
+    { id: 'h2', topic: 'عدالت', arabic: 'الْعَدْلُ يَضَعُ الْأُمُورَ مَوَاضِعَهَا', trans: 'عدالت هر چیزی را در جای شایسته خود قرار می‌دهد.', speaker: 'امام علی (ع)', ref: 'نهج‌البلاغه، حکمت ۴۳۷', status: 'معتبر و مشهور' },
+    { id: 'h3', topic: 'توبه', arabic: 'التَّائِبُ مِنَ الذَّنْبِ كَمَنْ لَا ذَنْبَ لَهُ', trans: 'کسی که از گناه توبه کند، مانند کسی است که گناهی ندارد.', speaker: 'امام باقر (ع)', ref: 'الکافی، ج ۲، ص ۴۳۵', status: 'مشهور در منابع روایی' },
+    { id: 'h4', topic: 'اخلاق زبان', arabic: 'الْمَرْءُ مَخْبُوءٌ تَحْتَ لِسَانِهِ', trans: 'انسان در پسِ زبان خویش پنهان است.', speaker: 'امام علی (ع)', ref: 'نهج‌البلاغه، حکمت ۱۴۸ و ۳۹۲', status: 'معتبر و مشهور' },
+    { id: 'h5', topic: 'مهدویت', arabic: 'أَفْضَلُ الْعِبَادَةِ انْتِظَارُ الْفَرَجِ', trans: 'برترین عبادت، انتظار فرج است.', speaker: 'پیامبر اکرم (ص)', ref: 'تحف‌العقول، ص ۳۷', status: 'مشهور' },
+    { id: 'h6', topic: 'هدف قیام عاشورا', arabic: 'إِنَّمَا خَرَجْتُ لِطَلَبِ الْإِصْلَاحِ فِي أُمَّةِ جَدِّي', trans: 'جز برای اصلاح در امت جدم قیام نکردم.', speaker: 'امام حسین (ع)', ref: 'بحارالأنوار، ج ۴۴، ص ۳۲۹', status: 'نقل مشهور تاریخی' },
+    { id: 'h7', topic: 'عمل پیوسته', arabic: 'أَحَبُّ الْأَعْمَالِ إِلَى اللَّهِ أَدْوَمُهَا وَإِنْ قَلَّ', trans: 'محبوب‌ترین کارها نزد خدا، پایدارترین آن‌هاست هرچند اندک باشد.', speaker: 'پیامبر اکرم (ص)', ref: 'میزان الحکمه، ج ۶ (مضمون مشهور)', status: 'نقل مشهور؛ بررسی سندی دقیق در هر کتاب توصیه می‌شود' },
+    { id: 'h8', topic: 'خانواده', arabic: 'مَا بُنِيَ بِنَاءٌ فِي الْإِسْلَامِ أَحَبَّ إِلَى اللَّهِ عَزَّ وَجَلَّ مِنَ التَّزْوِيجِ', trans: 'هیچ بنایی در اسلام محبوب‌تر نزد خداوند از ازدواج ساخته نشده است.', speaker: 'پیامبر اکرم (ص)', ref: 'الکافی، ج ۵، ص ۳۲۸', status: 'معتبر' },
+    { id: 'h9', topic: 'آداب معاشرت', arabic: 'تَبَسُّمُكَ فِي وَجْهِ أَخِيكَ صَدَقَةٌ', trans: 'لبخند تو به روی برادرت، صدقه است.', speaker: 'پیامبر اکرم (ص)', ref: 'تحف‌العقول / جامع‌الاخبار (مضمون مشهور)', status: 'مشهور' },
+    { id: 'h10', topic: 'زهد واقعی', arabic: 'لَيْسَ الزُّهْدُ أَنْ لَا تَمْلِكَ شَيْئًا، وَلَكِنَّ الزُّهْدَ أَنْ لَا يَمْلِكَكَ شَيْءٌ', trans: 'زهد آن نیست که مالک چیزی نباشی؛ بلکه آن است که هیچ چیز مالک تو نباشد.', speaker: 'امام علی (ع)', ref: 'نقل مشهور اخلاقی هم‌مضمون با حکمت ۴۳۹ نهج‌البلاغه', status: 'مضمون دقیق، نیازمند ذکر عنوان مضمونی در انتساب لفظی' },
+    { id: 'h11', topic: 'حق‌الناس و آبرو', arabic: 'مَنْ أَذَاعَ فَاحِشَةً كَانَ كَمُبْتَدِئِهَا', trans: 'هرکس کار زشتی را پخش کند، مانند کسی است که آن را آغاز کرده است.', speaker: 'امام علی (ع)', ref: 'غررالحکم و دررالکلم (مشهور)', status: 'نقل اخلاقی مشهور' },
+    { id: 'h12', topic: 'تربیت فرزند', arabic: 'لَا تُجَاهِدُوا أَوْلَادَكُمْ عَلَىٰ أَخْلَاقِكُمْ فَإِنَّهُمْ خُلِقُوا لِزَمَانٍ غَيْرِ زَمَانِكُمْ', trans: 'فرزندانتان را به آداب و روش زمان خودتان وادار نکنید، زیرا آنان برای زمانی غیر از زمان شما آفریده شده‌اند.', speaker: 'امام علی (ع) (منسوب)', ref: 'شرح نهج‌البلاغه ابن ابی‌الحدید، ج ۲۰، ص ۲۶۷', status: 'منسوب مشهور — در سخنرانی با لفظ «در حکمتی منسوب» ذکر شود' },
+    { id: 'h13', topic: 'علم و عمل', arabic: 'الْعِلْمُ يَهْتِفُ بِالْعَمَلِ فَإِنْ أَجَابَهُ وَإِلَّا ارْتَحَلَ', trans: 'دانش، عمل را فرا می‌خواند؛ اگر پاسخ داد می‌ماند وگرنه کوچ می‌کند.', speaker: 'امام علی (ع)', ref: 'نهج‌البلاغه، حکمت ۳۶۶', status: 'معتبر و مشهور' },
+    { id: 'h14', topic: 'سلامت نفس', arabic: 'مَنْ عَرَفَ نَفْسَهُ فَقَدْ عَرَفَ رَبَّهُ', trans: 'هرکس خود را شناخت، به‌تحقیق پروردگارش را شناخت.', speaker: 'امام علی (ع)', ref: 'غررالحکم (مشهور در متون عرفانی و حکمی)', status: 'مشهور' },
+    { id: 'h15', topic: 'خدمت به مردم', arabic: 'خَيْرُ النَّاسِ أَنْفَعُهُمْ لِلنَّاسِ', trans: 'بهترین مردم، سودمندترین آنان برای مردم است.', speaker: 'پیامبر اکرم (ص)', ref: 'من لایحضره الفقیه، ج ۴، ص ۳۹۳ / میزان الحکمه', status: 'مشهور و معتبر' },
+    { id: 'h16', topic: 'صبر در سختی', arabic: 'الصَّبْرُ مِنَ الْإِيمَانِ كَالرَّأْسِ مِنَ الْجَسَدِ', trans: 'صبر نسبت به ایمان، مانند سر نسبت به بدن است.', speaker: 'امام علی (ع)', ref: 'نهج‌البلاغه، حکمت ۸۲', status: 'معتبر و مشهور' }
+  ],
+
+  stories: [
+    { id: 's1', title: 'بازگشت آزادانه حرّ در واپسین لحظات', category: 'تاریخی مستند', source: 'تاریخ طبری / مقتل‌های معتبر', text: 'حرّ بن یزید ریاحی فرماندهی بود که راه را بر کاروان امام حسین (ع) بست؛ اما صبح عاشورا در کشمکش میان دنیا و آخرت، آزادگی را برگزید و با قلبی لرزان اما اراده‌ای استوار به خیمه امام پناه برد و امام او را با آغوش باز پذیرفت.', moral: 'هیچ‌گاه برای بازگشت و انتخاب راه درست دیر نیست؛ حتی در دقیقه نود!' },
+    { id: 's2', title: 'عدالت امیرالمؤمنین (ع) در ماجرای عقیل', category: 'سیره اهل‌بیت (ع)', source: 'نهج‌البلاغه، خطبه ۲۲۴', text: 'وقتی عقیل، برادر امام علی (ع)، از تنگدستی خواست سهمی بیشتر از بیت‌المال بگیرد، امام آهن گداخته‌ای را به دست او نزدیک کرد و چون عقیل نالید، امام فرمود: تو از آهنی که انسانی برای بازی گرم کرده می‌ترسی، چگونه مرا به آتش خشم الهی می‌کشانی؟', moral: 'حق‌داری و عدالت در برابر نزدیک‌ترین خویشاوندان، محک راستین ایمان است.' },
+    { id: 's3', title: 'ادب پیامبر (ص) با کودک و احترام به او', category: 'سیره پیامبر (ص)', source: 'سیره نبوی / سنن', text: 'پیامبر اکرم (ص) وقتی از کنار کودکان می‌گذشتند، به آنان سلام می‌کردند و وقتی در حال نماز نوه خردسالشان بر شانه حضرت می‌نشست، سجده را طول می‌دادند تا کودک خود پایین بیاید.', moral: 'احترام به شخصیت کودک، بذر عزت‌نفس و علاقه به دین را در دل او می‌کارد.' },
+    { id: 's4', title: 'صبر لقمان و پاسخ حکیمانه به قضاوت مردم', category: 'تمثیل اخلاقی', source: 'حکایت تمثیلی ادبیات فارسی', text: 'لقمان با فرزندش و مرکبی از شهر می‌گذشتند؛ در هر حالت مردم سخنی می‌گفتند: اگر پدر سوار بود سرزنشش می‌کردند، اگر پسر سوار بود بی‌ادبش می‌خواندند و اگر هر دو پیاده بودند ساده می‌نامیدند.', moral: 'رضایت همه مردم ممکن نیست؛ معیار درست، حق و انصاف است نه قضاوت رهگذران.' },
+    { id: 's5', title: 'حکایت بهلول و قیمت‌گذاری بر اخلاق', category: 'حکایت اخلاقی', source: 'منقول در کتب ادبی و اخلاقی (تمثیلی)', text: 'نقل است فردی خودخواه از بهلول پرسید ارزش من چقدر است؟ بهلول گفت هزار سکه. او خوشحال شد. بهلول لبخند زد و گفت: البته با این حساب که لباس و کفشت را با هم حساب کرده باشم!', moral: 'ارزش انسان به ظواهر و ثروتش نیست، بلکه به اخلاق و سودمندی‌اش است.' },
+    { id: 's6', title: 'ایثار سه شبانه اهل‌بیت (ع) در اطعام نیازمندان', category: 'داستان قرآنی', source: 'مجمع‌البیان ذیل سوره انسان', text: 'هنگامی که امام حسن و امام حسین (ع) در کودکی بیمار شدند و با نذر سه روز روزه شفا یافتند، هر شب در لحظه افطار، مسکین، یتیم و اسیر به درِ خانه آمدند و اهل‌بیت افطاری خویش را با خوشرویی تقدیم کردند و با آب افطار نمودند.', moral: 'انفاق واقعی آن است که از آنچه خود دوست داری ببخشی، نه صرفاً از مازاد.' },
+    { id: 's7', title: 'گفت‌وگوی حضرت موسی (ع) و خضر: محدودیت علم ظاهر', category: 'داستان قرآنی', source: 'سوره کهف، آیات ۶۰ تا ۸۲', text: 'موسی (ع) با دیدن سوراخ شدن کشتی و سایر رخدادها، ابتدا شکیبا نبود و آن را بی‌عدالتی یا خطا پنداشت؛ اما وقتی باطنش آشکار شد، دریافت پشت هر سختی ممکن است حکمت و نجات بزرگ‌تری نهفته باشد.', moral: 'پیش از قضاوت درباره حکمت حوادث زندگی، اندکی صبر کنیم؛ ما همه پرده را نمی‌بینیم.' },
+    { id: 's8', title: 'بازگشت زلیخا و پاداش صبر یوسف (ع)', category: 'داستان قرآنی', source: 'سوره یوسف، آیه ۲۳ تا ۹۰', text: 'یوسف در اوج جوانی و تنهایی، زندان را به لغزش ترجیح داد؛ سال‌ها سختی گذشت، اما همان صداقت و پاکدامنی، او را به جایگاه امانت‌داری و نجات یک سرزمین از قحطی رساند.', moral: 'پاکدامنی امروز، سرمایه آرامش و عزت فردای انسان است.' },
+    { id: 's9', title: 'نکته اخلاقی سنگ‌ریزه در کفش', category: 'تمثیل کاربردی', source: 'تمثیل معاصر تبلیغی', text: 'کوهنوردی که در آغاز راه به یک سنگ‌ریزه کوچک درون کفشش بی‌توجهی کرد، در میانه مسیر به‌دلیل زخم پا متوقف شد.', moral: 'گناهان یا کینه‌های کوچکِ خانواده را همان روز اول خارج کنیم تا به زخم عمیق تبدیل نشوند.' },
+    { id: 's10', title: 'کوزه ترک‌خورده و گل‌های کنار راه', category: 'تمثیل تربیتی', source: 'تمثیل اخلاقی معاصر', text: 'آب‌کشی دو کوزه داشت که یکی ترک برداشته بود و نیمی از آب می‌ریخت. کوزه شرمنده بود، اما صاحبش کنار راه را نشان داد: تمام گل‌هایی که آن سمت جاده روییده‌اند، با آبی که از تو چکیده رشد کرده‌اند.', moral: 'ضعف‌ها و سختی‌های گذشته هم اگر با نگاه امید همراه شوند، می‌توانند منشأ برکت برای دیگران باشند.' }
+  ],
+
+  intros: [
+    { id: 'in1', style: 'پرسش‌محور', text: 'اگر امروز تمام امکاناتی را که آرزویش را داریم یک‌جا به ما بدهند، آیا مطمئنیم که شب با آرامش بیشتری به خواب می‌رویم؟' },
+    { id: 'in2', style: 'داستان کوتاه', text: 'در یک پژوهش اجتماعی از ده‌ها سالمند پرسیدند بزرگ‌ترین حسرت عمرتان چیست؛ تقریباً هیچ‌کس نگفت «کاش بیشتر کار می‌کردم»؛ همه از فرصت‌های از دست رفته برای مهرورزی با خانواده گفتند.' },
+    { id: 'in3', style: 'مقایسه تکان‌دهنده', text: 'روزی که گوشی همراهمان شارژ تمام می‌کند، سریع‌تر از هر وقت دیگری دنبال پریز برق می‌گردیم؛ اما قلب ما چند روز است که از شارژِ معنویت و آرامش دور مانده؟' },
+    { id: 'in4', style: 'آیه‌محور', text: 'قرآن کریم در یک آیه بسیار کوتاه، تمام نگرانی انسان معاصر را پاسخ می‌دهد: «أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ»؛ تنها دو کلمه برای آرامش دل!' },
+    { id: 'in5', style: 'همدلی با مخاطب', text: 'می‌دانم خیلی از ما با دلی خسته و ذهنی شلوغ وارد این جلسه شده‌ایم؛ امشب قرار نیست فقط نصیحت بشنویم، قرار است یک نفس تازه بکشیم.' },
+    { id: 'in6', style: 'چالش فکری', text: 'یک لحظه تصور کنید هیچ قانونی وجود ندارد و هیچ‌کس هم شما را نمی‌بیند؛ آیا باز هم همان انتخاب‌های اخلاقی امروز را می‌کنید؟' },
+    { id: 'in7', style: 'نقل تاریخی', text: 'هزار و چهارصد سال پیش، در میانه‌های یک بیابان داغ، امامی یک جمله گفت که هنوز وجدان تاریخ را می‌لرزاند: «جز برای اصلاح نیامده‌ام».' },
+    { id: 'in8', style: 'طنز ملایم', text: 'ما آدم‌ها معمولاً برای تعمیر کولر یا تلفن همراه سریع‌ترین کارشناس را پیدا می‌کنیم، اما برای گفت‌وگوی خوب در خانه فکر می‌کنیم خودبه‌خود درست می‌شود!' },
+    { id: 'in9', style: 'تجربه روزمره', text: 'امروز در مسیر رسیدن به اینجا، چند نفر را دیدید که با تمام سرعت می‌دویدند، اما معلوم نبود دقیقاً دنبال چه آرامشی هستند؟' },
+    { id: 'in10', style: 'تصویرسازی', text: 'فرض کنید یک دفترچه سفید جلوی شماست و تنها اجازه دارید یک ارزش ثابت برای کل زندگی‌تان در آن بنویسید؛ چه کلمه‌ای انتخاب می‌کنید؟' }
+  ],
+
+  challenges: [
+    { id: 'ch1', q: 'چرا اگر خدا مهربان است، این‌همه رنج و سختی در دنیا وجود دارد؟', category: 'فلسفه و کلام', level: 'پیشرفته', answer: 'دنیا برای رشد و آزمون آفریده شده نه آسایش مطلق. بخشی از رنج‌ها محصول انتخاب نادرست انسان‌ها (آزادی اراده) است و بخش دیگر بستر رشد فضایل اخلاقی مانند صبر، ایثار و شجاعت است. عدالت کامل در آخرت محقق می‌شود.' },
+    { id: 'ch2', q: 'آیا بدون دین نمی‌شود انسان خوبی بود؟', category: 'دین و اخلاق', level: 'متوسط', answer: 'انسان به دلیل فطرت، می‌تواند بدون توجه به دین هم کارهای خوب انجام دهد؛ اما دین به اخلاق «پشتوانه ثابت»، «ضمانت درونی در خلوت» و «معنا و هدف پایدار فراتر از منفعت مادی» می‌بخشد.' },
+    { id: 'ch3', q: 'چرا قرآن با زبان عربی نازل شده نه فارسی یا زبانی دیگر؟', category: 'علوم قرآنی', level: 'ساده', answer: 'طبق منطق قرآن (ابراهیم:۴)، هر پیامبری با زبان قوم خویش سخن می‌گوید تا پیامش مستقیم فهمیده شود. علاوه بر این، ظرفیت بلاغی و اشتقاقی زبان عربی امکان بیان مفاهیم عمیق در عبارات کوتاه را فراهم می‌کند.' },
+    { id: 'ch4', q: 'تفاوت قضا و قدر با جبر چیست؟ آیا سرنوشت از قبل نوشته شده؟', category: 'اعتقادی', level: 'متوسط', answer: 'علم پیشین خداوند به انتخاب‌های ما، هرگز به معنای اجبار ما نیست؛ مانند معلمی که از قبل می‌داند شاگردش درس می‌خواند یا نه. قدر الهی، قانون‌مندی جهان است و انسان در دایره انتخاب‌هایش مختار و مسئول است.' },
+    { id: 'ch5', q: 'چرا برخی مذهبی‌ها رفتار مناسبی ندارند؟', category: 'اجتماعی', level: 'ساده', answer: 'خطای یک راننده را نباید به حساب قوانین راهنمایی و رانندگی گذاشت. اسلام را باید از قرآن و سیره معصومان (ع) شناخت، نه از ضعف عملی پیروان ناقص آن.' },
+    { id: 'ch6', q: 'آیا احکام اسلامی مربوط به ۱۴۰۰ سال پیش است و الان کهنه شده؟', category: 'شبهات معاصر', level: 'پیشرفته', answer: 'دین دو لایه دارد: اصول ثابت انسانی (عدل، صدق، امانت، توحید، کرامت) و احکام متغیر/مصادیق اجرایی که با اجتهاد پویا در زمان و مکان به‌روزرسانی می‌شوند.' },
+    { id: 'ch7', q: 'چرا خدا که به عبادت ما نیازی ندارد، دستور به نماز و روزه داده؟', category: 'عبادات', level: 'ساده', answer: 'نماز و روزه مانند ورزش برای سلامت روح است؛ مربی از تمرین شاگرد سود نمی‌برد، بلکه خود شاگرد قوی‌تر، متمرکزتر و مقاوم‌تر می‌شود.' },
+    { id: 'ch8', q: 'آیا دین با علم مدرن در تضاد است؟', category: 'علم و دین', level: 'متوسط', answer: 'علم به پرسش «چگونه» در طبیعت پاسخ می‌دهد و دین به پرسش «چرا» و هدف آفرینش. در اسلام بیش از صدها آیه به تعقل، تفکر و مطالعه طبیعت دعوت می‌کنند.' },
+    { id: 'ch9', q: 'عدالت در احکام ارث و تفاوت سهم زن و مرد چگونه توضیح داده می‌شود؟', category: 'حقوق خانواده', level: 'پیشرفته', answer: 'نظام مالی خانواده در اسلام مبتنی بر تناسب «حق و تکلیف» است؛ مسئولیت تأمین نفقه و هزینه‌های زندگی بر عهده مرد است و زن از مالکیت مستقل بدون الزام به خرج در خانواده برخوردار است.' },
+    { id: 'ch10', q: 'چرا دعاهایی که می‌کنیم گاهی مستجاب نمی‌شود؟', category: 'معنویت', level: 'ساده', answer: 'دعا یا همان‌گونه مستجاب می‌شود، یا به دلیل خیر بالاتر به شکل دیگری برآورده می‌شود، یا باعث دفع بلایی بزرگ‌تر و ذخیره پاداش آخرت می‌گردد. زمان‌بندی خدا حکیمانه‌تر از عجله ماست.' }
+  ],
+
+  packages: [
+    { id: 'pkg1', title: 'بسته کامل منبر شب عاشورا', occasion: 'محرم', duration: '۳۵ دقیقه', audience: 'عموم مردم و جوانان', contents: ['مقدمه با خطبه اصلاح', 'تحلیل دو شاخص یاران', 'آیه فجر ۲۷-۳۰', 'روایت بحارالأنوار ج۴۴', 'ذکر مستند حرّ ریاحی', 'دعای پایانی'] },
+    { id: 'pkg2', title: 'بسته سخنرانی ولادت حضرت زهرا (س)', occasion: 'فاطمیه و کوثر', duration: '۳۰ دقیقه', audience: 'خانواده‌ها و بانوان', contents: ['طرح دوگانه غلط زن و خانه', 'تفسیر سوره کوثر', 'معرفی سیره خانگی', 'حکایت سوره انسان', 'پیشنهاد پویش سپاس'] },
+    { id: 'pkg3', title: 'بسته آغاز ماه مبارک رمضان', occasion: 'رمضان', duration: '۲۵ دقیقه', audience: 'عموم مردم', contents: ['استقبال با آیه ۱۸۳ بقره', 'خلاصه خطبه شعبانیه', 'برنامه ۳۰ روزه ساده', 'چالش انس با یک صفحه قرآن'] },
+    { id: 'pkg4', title: 'بسته گفت‌وگوی صمیمی با نوجوانان', occasion: 'مدرسه و مسجد', duration: '۲۰ دقیقه', audience: 'نوجوانان', contents: ['مقدمه چالشی فضای مجازی', 'داستان عادت‌های کوچک', 'روایت دوام عمل', 'مسابقه سه‌سؤالی'] },
+    { id: 'pkg5', title: 'بسته نشست دانشجویی «معنای زندگی و رنج»', occasion: 'دانشگاه', duration: '۴۰ دقیقه', audience: 'دانشجویان', contents: ['همدلی با پرسش شر', 'تحلیل فلسفی آزادی اراده', 'داستان موسی و خضر', 'پرسش‌وپاسخ آزاد'] },
+    { id: 'pkg6', title: 'بسته احیای امید در نیمه شعبان', occasion: 'شعبان', duration: '۲۵ دقیقه', audience: 'عموم مردم و جوانان', contents: ['تصویرسازی آینده عادلانه', 'آیه انبیاء ۱۰۵', 'سه ویژگی منتظر واقعی', 'دعای فرج جمعی'] }
+  ],
+
+  youthIdeas: [
+    'آیا می‌شود هم مدرن و امروزی بود و هم مؤمن ماند؟',
+    'چرا بعضی از قوانین را دوست نداریم؟ گفت‌وگویی بی‌تعارف درباره آزادی',
+    'اگر یک روز بدون گوشی زندگی کنیم، چقدر از ذهن ما آزاد می‌شود؟',
+    'دوستِ خوب، بزرگ‌ترین میان‌بر برای رشد یا سقوط',
+    'چطور اعتمادبه‌نفس واقعی بسازیم بدون این‌که خودنمایی کنیم؟',
+    'وقتی در خانه احساس می‌کنیم کسی ما را نمی‌فهمد چه کنیم؟',
+    'استعداد من کجاست؟ نگاهی قرآنی به کشف مسیر زندگی',
+    'رازهای کنترل خشم در لحظه کل‌کل و شوخی‌های تند',
+    'مقابله با احساس بی‌ارزشی در مقایسه با زندگی فیلترشده دیگران',
+    'پنج دلیل واقعی که چرا خدا به تو بیشتر از خودت امید دارد'
+  ],
+
+  familyTopics: [
+    'هنر قدردانی کلامی در زندگی مشترک',
+    'مرز میان حمایت درست از فرزند و وابستگی ناسالم',
+    'مدیریت اقتصادی خانواده با قناعت و عزت‌نفس',
+    'آیین صله‌رحم در عصر آپارتمان‌نشینی و مشغله',
+    'نقش پدر در سلامت عاطفی دختران و پسران',
+    'گفت‌وگو درباره گوشی و بازی‌های رایانه‌ای بدون جنگ روزانه',
+    'چگونه اختلافات زن و شوهر را از دید فرزندان مدیریت کنیم؟',
+    'ساختن سنت‌های گرم خانوادگی (شام هفتگی، خاطره، کتاب)',
+    'بخشش و فراموش‌کردن خطاهای کوچک گذشته در خانه',
+    'تربیت دینی غیرمستقیم: بچه‌ها بیشتر از ما کپی می‌کنند تا گوش دهند'
+  ],
+
+  audiences: [
+    { id: 'a1', name: 'کودکان', tone: 'قصه‌گو، شاد، ملموس و پرانرژی', litLevel: 'ساده و تصویری', topics: ['داستان پیامبران', 'مهربانی با حیوانات و دوستان', 'سپاس از خدا و والدین'], tip: 'از ۷ دقیقه سخنرانی ممتد فراتر نروید؛ بازی، سؤال کوتاه و داستان جایگزین کنید.' },
+    { id: 'a2', name: 'نوجوانان', tone: 'دوستانه، بدون لحن آمرانه، همراه با پرسش', litLevel: 'روان و امروزی', topics: ['هویت و اعتمادبه‌نفس', 'فضای مجازی', 'دوستیابی سالم', 'سؤال‌های اعتقادی'], tip: 'هرگز با آن‌ها از موضع بالا حرف نزنید؛ شنیدن حرفشان را اولویت قرار دهید.' },
+    { id: 'a3', name: 'جوانان', tone: 'منطقی، امیدبخش، صمیمی و کاربردی', litLevel: 'متوسط و شفاف', topics: ['هدف زندگی', 'ازدواج و روابط', 'شبهات روز', 'اضطراب آینده'], tip: 'توصیه کلی جواب نمی‌دهد؛ راهکارهای کوچک و قابل اجرا ارائه دهید.' },
+    { id: 'a4', name: 'دانشجویان', tone: 'تحلیلی، مستدل، پذیرای نقد', litLevel: 'علمی و دقیق', topics: ['علم و دین', 'مسئله شر', 'فلسفه اخلاق و عدالت', 'تمدن‌سازی'], tip: 'همیشه فرصتی برای پرسش‌وپاسخ آزاد و محترمانه در نظر بگیرید.' },
+    { id: 'a5', name: 'خانواده‌ها', tone: 'گرم، همدلانه، راه‌حل‌محور', litLevel: 'روان و کاربردی', topics: ['تربیت فرزند', 'گفت‌وگوی زوجین', 'آرامش خانه', 'احترام به بزرگان'], tip: 'از مثال‌های واقعی روزمره استفاده کنید و جانب یک نفر (زن یا مرد) را یک‌طرفه نگیرید.' },
+    { id: 'a6', name: 'بانوان', tone: 'محترمانه، عزت‌بخش، دقیق', litLevel: 'سلیس و عمیق', topics: ['الگوهای زن مسلمان', 'مدیریت عاطفی', 'رشد علمی و معنوی', 'سبک زندگی'], tip: 'از تقلیل دادن نقش زن به کلیشه‌های تکراری پرهیز کنید.' },
+    { id: 'a7', name: 'عموم مردم', tone: 'جامع، ساده، خوش‌آهنگ و اخلاقی', litLevel: 'فهم‌پذیر برای همه', topics: ['امید و توبه', 'اخلاق اجتماعی', 'سیره اهل‌بیت', 'آرامش دل'], tip: 'زمان را به‌درستی مدیریت کنید و در میانه بحث یک داستان مستند بیاورید.' },
+    { id: 'a8', name: 'مخاطبان حوزوی', tone: 'علمی، مستند، مبتنی بر منابع دقیق', litLevel: 'تخصصی و کلاسیک', topics: ['تحلیل سندی و دلالی', 'مبانی تبلیغ نوین', 'نقد شبهات معاصر'], tip: 'ارجاعات دقیق و تفکیک نقل مشهور از مستند بسیار حیاتی است.' },
+    { id: 'a9', name: 'مخاطبان دانشگاهی', tone: 'پژوهش‌محور، مستند، محترمانه', litLevel: 'آکادمیک و منسجم', topics: ['فلسفه دین', 'اخلاق حرفه‌ای', 'نسبت سنت و مدرنیته'], tip: 'ادعاهای بدون استدلال مطرح نکنید و به منابع میان‌رشته‌ای اشاره کنید.' },
+    { id: 'a10', name: 'مخاطبان تخصصی', tone: 'متمرکز، هدفمند و مسئله‌محور', litLevel: 'تخصصی متناسب با صنف', topics: ['اخلاق پزشکی/مهندسی/کسب‌وکار', 'حق‌الناس تخصصی', 'مسئولیت اجتماعی'], tip: 'دغدغه اصلی صنف را بشناسید و مستقیم به آن پل بزنید.' }
+  ],
+
+  spiritual: [
+    { id: 'sp1', type: 'دعای روزانه', title: 'ذکر و دعای صبحگاه (آغاز روز)', arabic: 'اللَّهُمَّ اجْعَلْ أَوَّلَ يَوْمِي هَٰذَا صَلَاحًا وَأَوْسَطَهُ فَلَاحًا وَآخِرَهُ نَجَاحًا', trans: 'خدایا، آغاز این روز را برای من شایستگی، میانه‌اش را رستگاری و پایانش را پیروزی قرار ده.', source: 'مفاتیح‌الجنان (مناجات و ادعیه روزانه)' },
+    { id: 'sp2', type: 'دعاهای کوتاه', title: 'دعای گشایش در سخنرانی (دعای حضرت موسی ع)', arabic: 'رَبِّ اشْرَحْ لِي صَدْرِي * وَيَسِّرْ لِي أَمْرِي * وَاحْلُلْ عُقْدَةً مِنْ لِسَانِي * يَفْقَهُوا قَوْلِي', trans: 'پروردگارا سینه‌ام را گشاده کن، کارم را آسان گردان، و گره از زبانم بگشای تا سخنم را نیک بفهمند.', source: 'سوره طه، آیات ۲۵ تا ۲۸' },
+    { id: 'sp3', type: 'دعاهای کوتاه', title: 'دعای فرج (مختصر)', arabic: 'اللَّهُمَّ كُنْ لِوَلِيِّكَ الْحُجَّةِ بْنِ الْحَسَنِ صَلَوَاتُكَ عَلَيْهِ وَعَلَىٰ آبَائِهِ فِي هَٰذِهِ السَّاعَةِ وَفِي كُلِّ سَاعَةٍ...', trans: 'خدایا، در این لحظه و در هر لحظه، برای ولیّ خود حجت بن الحسن، سرپرست و نگهبان و راهنما باش...', source: 'مفاتیح‌الجنان / الکافی، ج ۴، ص ۱۶۲' },
+    { id: 'sp4', type: 'زیارات مشهور', title: 'سلام کوتاه بر امام حسین (ع)', arabic: 'السَّلَامُ عَلَيْكَ يَا أَبَا عَبْدِ اللَّهِ، وَعَلَى الْأَرْوَاحِ الَّتِي حَلَّتْ بِفِنَائِكَ', trans: 'سلام بر تو ای ابا عبدالله، و بر ارواح پاکی که در آستانه تو فرود آمدند.', source: 'زیارت عاشورا، مفاتیح‌الجنان' },
+    { id: 'sp5', type: 'آیات آرامش‌بخش', title: 'سوره انشراح (گشایش قلب)', arabic: 'فَإِنَّ مَعَ الْعُسْرِ يُسْرًا * إِنَّ مَعَ الْعُسْرِ يُسْرًا', trans: 'به‌درستی که همراه با دشواری، آسانی است.', source: 'سوره انشراح، آیات ۵ و ۶' },
+    { id: 'sp6', type: 'اذکار روزانه', title: 'استغفار آرامش‌بخش', arabic: 'أَسْتَغْفِرُ اللَّهَ رَبِّي وَأَتُوبُ إِلَيْهِ', trans: 'از پروردگارم آمرزش می‌خواهم و به سوی او بازمی‌گردم.', source: 'اذکار مشهور مستحب' },
+    { id: 'sp7', type: 'صلوات‌های ویژه', title: 'صلوات با درخواست تعجیل فرج', arabic: 'اللَّهُمَّ صَلِّ عَلَىٰ مُحَمَّدٍ وَآلِ مُحَمَّدٍ وَعَجِّلْ فَرَجَهُمْ', trans: 'خدایا بر محمد و خاندان محمد درود فرست و در گشایش امر آنان شتاب فرما.', source: 'صلوات مشهور شیعی' },
+    { id: 'sp8', type: 'مناجات منتخب', title: 'فرازی از مناجات امیرالمؤمنین (ع)', arabic: 'إِلٰهِي كَفَىٰ بِي عِزًّا أَنْ أَكُونَ لَكَ عَبْدًا، وَكَفَىٰ بِي فَخْرًا أَنْ تَكُونَ لِي رَبًّا', trans: 'خدایا همین عزت مرا بس است که بنده تو باشم، و همین افتخار مرا بس است که تو پروردگار من باشی.', source: 'مناجات امام علی (ع) در مسجد کوفه — بحارالأنوار، ج ۹۱' }
+  ],
+
+  creative: {
+    weeklyChallenge: {
+      title: 'چالش این هفته: منبر بدون کلیشه!',
+      desc: 'در سخنرانی بعدی خود، یک عبارت تکراری را حذف کنید و به‌جای آن، یک پرسش واقعی از زندگی روزمره مخاطب بپرسید و پاسخ را از قرآن استخراج کنید.',
+      reward: 'نشان «مبلغ خلاق هفته»',
+      steps: ['انتخاب یک پرسش واقعی از مخاطب', 'یافتن یک آیه دقیق مرتبط', 'بیان یک راهکار عملی دو دقیقه‌ای در پایان']
+    },
+    fiveMinSpeeches: [
+      { title: 'قانون سه‌ثانیه پیش از خشم', point: 'امام علی (ع) خشم را شعله‌ای می‌داند که عقل را خاموش می‌کند. یک مکث سه ثانیه‌ای، یک جرعه آب و تغییر وضعیت (نشستن) می‌تواند از یک پشیمانی بزرگ جلوگیری کند.' },
+      { title: 'یک صفحه قرآن در ترافیک یا استراحت', point: 'اگر روزی فقط ۵ آیه با ترجمه بخوانید، در یک سال تقریباً یک‌سوم قرآن را با «فهم» مرور کرده‌اید.' },
+      { title: 'سلامی که دیوار را فرو می‌ریزد', point: 'در فرهنگ اسلامی، شروع‌کننده سلام برتری معنوی دارد. یک سلام گرم در خانواده یا محل کار، آغاز ترمیم روابط سرد است.' }
+    ],
+    oneVerseMultiIdeas: {
+      verse: 'أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ (رعد:۲۸)',
+      ideas: [
+        'روانشناسی معنوی: درمان اضطراب آینده با توکل و ذکر',
+        'فضای مجازی: چرا اخبار منفی آرامش ما را می‌بلعد؟',
+        'خانواده: ساختن فضای آرام‌بخش در خانه پیش از خواب',
+        'جوانان: تفاوت هیجان لحظه‌ای با آرامش عمیق قلبی'
+      ]
+    },
+    oneHadithMultiUses: {
+      hadith: 'خَيْرُ النَّاسِ أَنْفَعُهُمْ لِلنَّاسِ (بهترین مردم سودمندترین آنان برای مردم است)',
+      uses: [
+        'تربیت کودک: تعریف «قهرمان واقعی» به‌عنوان کسی که به دیگران کمک می‌کند.',
+        'نوجوانان و انتخاب شغل: انتخاب رشته و کار بر اساس گره‌گشایی از جامعه.',
+        'اصناف و بازاریان: انصاف، قیمت‌گذاری عادلانه و خوش‌اخلاقی.',
+        'فضای مجازی: تولید محتوای مفید و پرهیز از شایعه.'
+      ]
+    },
+    homeSessionIdeas: [
+      'چله خانوادگی اخلاق: هر شب یک داستان کوتاه قرآنی همراه با یک سؤال از کودکان',
+      'گفت‌وگوی یک‌صفحه‌ای: انتخاب یک حکمت از نهج‌البلاغه و برداشت هر عضو خانواده از آن',
+      'حلقه صله‌رحم: مرور خاطرات بزرگ‌ترها و ثبت یک ارزش خانوادگی'
+    ],
+    socialMediaIdeas: [
+      'ویدیوهای عمودی ۴۵ ثانیه‌ای: «پاسخ به یک شبهه در کمتر از یک دقیقه»',
+      'استوری‌های تعاملی نظرسنجی پیش از سخنرانی برای شناخت دغدغه مخاطبان',
+      'کارت‌نوشته‌های گرافیکی ساده از یک آیه کوتاه با ترجمه روان روز'
+    ],
+    lessHeardTopics: [
+      'اخلاق شنیدن و ادب اختلاف در قرآن',
+      'مفهوم «استراحت و تفریح سالم» در سیره معصومان (ع)',
+      'حقوق حیوانات و محیط زیست در روایات اسلامی',
+      'هنر عذرخواهی درست در روابط خانوادگی'
+    ]
+  },
+
+  qaBank: [
+    { q: 'اگر مخاطب نوجوان در وسط سخنرانی با گوشی بازی کند، چه واکنشی نشان دهیم؟', a: 'به هیچ وجه تذکر تند و تحقیرآمیز ندهید؛ موضوع را به یک پرسش جذاب یا داستان کوتاه بچرخانید و با حرکت ملایم و تماس چشمی دوستانه توجه را بازگردانید.' },
+    { q: 'بهترین زمان‌بندی برای یک منبر ۲۵ دقیقه‌ای چیست؟', a: '۳ تا ۴ دقیقه مقدمه و طرح مسئله، ۱۵ دقیقه بدنه اصلی (۲ تا ۳ محور با یک داستان مستند)، ۳ دقیقه کاربرد عملی و ۳ دقیقه جمع‌بندی و دعا.' },
+    { q: 'چگونه از تکرار موضوع در مناسبت‌های سالانه جلوگیری کنیم؟', a: 'به‌جای تغییر کل موضوع، «زاویه ورود» و «مخاطب هدف» را تغییر دهید؛ مثلاً امسال خطبه فدکیه را از زاویه هوش هیجانی و مدیریتی بررسی کنید.' },
+    { q: 'اگر در جلسه پرسشی پرسیده شد که پاسخ دقیقش را نمی‌دانم چه بگویم؟', a: 'صادقانه و باوقار بگویید: «پرسش بسیار دقیقی است؛ اجازه بدهید منابع معتبر آن را بررسی کنم و پاسخ مستند را جلسه بعد یا از طریق پیام تقدیم کنم.»' }
+  ],
+
+  complementaryActivities: [
+    'راه‌اندازی صندوق پرسش‌های ناشناس پیش از سخنرانی',
+    'توزیع برگه خلاصه یک‌صفحه‌ای جلسه همراه با یک اقدام عملی هفته',
+    'معرفی یک کتاب کوتاه و خوش‌خوان مرتبط در پایان هر منبر',
+    'تشکیل حلقه کوتاه گپ‌وگفت ۱۰ دقیقه‌ای با جوانان پس از پایان جلسه',
+    'ارسال فایل صوتی ۲ دقیقه‌ای جمع‌بندی در گروه مسجد یا هیئت'
+  ],
+
+  checklistItems: [
+    { id: 'ck1', text: 'هدف اصلی سخنرانی در یک جمله شفاف نوشته شده است.' },
+    { id: 'ck2', text: 'مخاطب هدف (سن، سطح دغدغه و ادبیات) دقیق مشخص است.' },
+    { id: 'ck3', text: 'منابع تمام آیات، روایات و نقل‌های تاریخی بررسی شده‌اند.' },
+    { id: 'ck4', text: 'مقدمه جذاب و پرسش محوری برای ۳ دقیقه نخست آماده است.' },
+    { id: 'ck5', text: 'حداقل یک داستان مستند یا مثال ملموس در متن قرار دارد.' },
+    { id: 'ck6', text: 'زمان‌بندی هر بخش مشخص است تا سخنرانی طولانی نشود.' },
+    { id: 'ck7', text: 'یک پیام عملی و کوچک برای پایان جلسه طراحی شده است.' },
+    { id: 'ck8', text: 'وضو، نیت خالصانه، دعای رب اشرح لی و آرامش نفس پیش از آغاز.' }
+  ],
+
+  defaultSessions: [
+    { id: 'ses-1', day: 9, title: 'ولادت حضرت زهرا (س): کرامت زن و خانواده', audience: 'خانواده‌ها و بانوان', location: 'مسجد جامع محله', time: '۱۹:۳۰', notes: 'ذکر سوره کوثر و معرفی پویش تماس سپاس.' },
+    { id: 'ses-2', day: 14, title: 'اضطراب آینده و آرامش قرآنی', audience: 'دانشجویان', location: 'نمازخانه دانشکده', time: '۱۳:۰۰', notes: '۱۰ دقیقه پایانی برای پرسش‌وپاسخ آزاد.' },
+    { id: 'ses-3', day: 21, title: 'اخلاق دیجیتال در شبکه‌های اجتماعی', audience: 'نوجوانان', location: 'کانون فرهنگی مسجد', time: '۱۷:۰۰', notes: 'اجرای نظرسنجی سریع در ابتدای جلسه.' }
+  ],
+
+  defaultNotes: [
+    { id: 'n1', title: 'ایده مقدمه برای شب‌های رمضان', body: 'مقایسه گوشی بدون شارژ با قلب بدون ذکر و آرامش. در پایان چالش ۵ آیه روزانه پیشنهاد شود.', date: '۱۴۰۵/۱۰/۰۸' }
+  ],
+
+  defaultEvaluations: [
+    { id: 'ev1', title: 'نشست صمیمی نوجوانان درباره فضای مجازی', date: '۱۴۰۵/۱۰/۰۲', rating: 5, lesson: 'وقتی در شروع جلسه به آن‌ها اجازه دادم مثال واقعی بیاورند، تا پایان با اشتیاق گوش دادند.' }
+  ],
+
+  jalaliMonth: {
+    name: 'دی ۱۴۰۵',
+    days: 30,
+    startOffset: 2, // شنبه=0 ... سه‌شنبه=3 (دی ۱۴۰۵ شروع: سه‌شنبه یا نزدیک آن برای نمونه نمایشی)
+    today: 9,
+    occasionDays: {
+      9: 'ولادت حضرت فاطمه زهرا (س) و روز مادر',
+      15: 'نشست موضوعی نیمه ماه',
+      25: 'روز خانواده (مناسبت پیشنهادی)'
+    }
+  }
+};
+
+  </script>
+  <script>
+/* =====================================================================
+   ایده همراه مبلغ و سخنران — Interactive Application Engine
+   100% Client-Side, LocalStorage Persistent, Zero External APIs
+   ===================================================================== */
+
+(function () {
+  'use strict';
+
+  const STORAGE_KEY = 'idea_hamrah_state_v1';
+
+  // ---------------- Inline SVG Icon Library ----------------
+  const ICONS = {
+    home: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4.5v-6h3v6H18a1 1 0 0 0 1-1V9.5"/></svg>',
+    bulb: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.7.5 1 1.3 1 2.1V17h6v-.2c0-.8.3-1.6 1-2.1A7 7 0 0 0 12 2z"/></svg>',
+    calendar: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>',
+    book: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>',
+    grid: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>',
+    search: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>',
+    back: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>',
+    chevronLeft: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>',
+    close: '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg>',
+    bookmark: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>',
+    bookmarkFill: '<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.5"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>',
+    copy: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>',
+    clock: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+    users: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>',
+    layers: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>',
+    spark: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.9 5.8L4 11l6.1 2.2L12 19l1.9-5.8L20 11l-6.1-2.2z"/></svg>',
+    moon: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>',
+    wrench: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>',
+    plus: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>',
+    check: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>',
+    trash: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/></svg>',
+    star: '<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>',
+    compass: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="9"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>',
+    package: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m16.5 9.4-9-5.19"/><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>',
+    note: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>',
+    checkList: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>',
+    mic: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/></svg>',
+    share: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>',
+    phone: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>',
+    refresh: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>'
+  };
+
+  // ---------------- Persistent State ----------------
+  function loadState() {
+    const defaults = {
+      bookmarks: ['idea-1', 'v1', 'h1'],
+      readySpeeches: [
+        { id: 'rs-1', title: 'کرامت زن در مکتب زهرا (س)', audience: 'خانواده‌ها و بانوان', duration: '۳۰ دقیقه', date: '۱۴۰۵/۱۰/۰۹', summary: 'خطبه فدکیه، سوره کوثر و الگوی مدیریتی خانه فاطمی.' }
+      ],
+      sessions: APP_DATA.defaultSessions.slice(),
+      notes: APP_DATA.defaultNotes.slice(),
+      evaluations: APP_DATA.defaultEvaluations.slice(),
+      checklist: { ck1: true, ck2: true, ck3: false, ck4: true, ck5: false, ck6: false, ck7: false, ck8: false },
+      challengeDone: false,
+      userName: 'مبلغ گرامی'
+    };
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+      if (!saved || typeof saved !== 'object') return defaults;
+      return Object.assign({}, defaults, saved);
+    } catch (e) {
+      return defaults;
+    }
+  }
+
+  let state = loadState();
+  function saveState() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    } catch (e) { /* ignore quota errors */ }
+  }
+
+  // ---------------- UI / View State ----------------
+  let currentView = 'home';
+  let historyStack = [];
+  let filters = {
+    ideasTab: 'all',
+    ideasCat: 'همه',
+    ideasQuery: '',
+    occCat: 'همه',
+    occQuery: '',
+    libTab: 'verses',
+    libQuery: '',
+    libTopic: 'همه',
+    spiritualType: 'همه',
+    savedType: 'همه',
+    toolsTab: 'calc',
+    selectedCalDay: APP_DATA.jalaliMonth.today,
+    structResult: null,
+    structLoading: false,
+    structForm: { topic: 'اضطراب آینده و آرامش قرآنی', audience: 'جوانان', duration: 25 },
+    calcWords: 2600,
+    calcPace: 120
+  };
+
+  // ---------------- Helpers ----------------
+  function esc(str) {
+    return String(str == null ? '' : str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function toFaDigits(num) {
+    return String(num).replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]);
+  }
+
+  function isBookmarked(id) {
+    return state.bookmarks.includes(id);
+  }
+
+  function toggleBookmark(id, label) {
+    if (isBookmarked(id)) {
+      state.bookmarks = state.bookmarks.filter(x => x !== id);
+      toast('از ذخیره‌شده‌ها حذف شد');
+    } else {
+      state.bookmarks.unshift(id);
+      toast((label ? label + ' ' : '') + 'ذخیره شد', 'success');
+    }
+    saveState();
+    render();
+    updateSheetBookmarkBtn(id);
+  }
+
+  function updateSheetBookmarkBtn(id) {
+    const btn = document.querySelector(`[data-sheet-bm="${id}"]`);
+    if (btn) {
+      btn.classList.toggle('active', isBookmarked(id));
+      btn.innerHTML = (isBookmarked(id) ? ICONS.bookmarkFill : ICONS.bookmark) + ' ' + (isBookmarked(id) ? 'ذخیره شده' : 'ذخیره');
+    }
+  }
+
+  let toastTimer = null;
+  function toast(msg, type) {
+    const el = document.getElementById('app-toast');
+    if (!el) return;
+    el.className = 'toast show ' + (type || '');
+    el.innerHTML = (type === 'success' ? ICONS.check : type === 'error' ? ICONS.close : ICONS.spark) + '<span>' + esc(msg) + '</span>';
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove('show'), 2300);
+  }
+
+  function copyText(text) {
+    const fallback = () => {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        toast('متن با موفقیت کپی شد', 'success');
+      } catch (e) {
+        toast('کپی انجام نشد', 'error');
+      }
+      document.body.removeChild(ta);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(() => toast('متن با موفقیت کپی شد', 'success')).catch(fallback);
+    } else {
+      fallback();
+    }
+  }
+
+  // ---------------- Bottom Sheet ----------------
+  function openSheet(title, bodyHtml, footerHtml) {
+    document.getElementById('sheet-title').textContent = title;
+    document.getElementById('sheet-body').innerHTML = bodyHtml;
+    const footer = document.getElementById('sheet-footer');
+    if (footerHtml) {
+      footer.style.display = 'flex';
+      footer.innerHTML = footerHtml;
+    } else {
+      footer.style.display = 'none';
+      footer.innerHTML = '';
+    }
+    document.getElementById('sheet-backdrop').classList.add('open');
+  }
+
+  function closeSheet() {
+    document.getElementById('sheet-backdrop').classList.remove('open');
+  }
+
+  // ---------------- Navigation ----------------
+  const MAIN_TABS = ['home', 'ideas', 'occasions', 'library', 'more'];
+
+  function go(view, pushHistory = true) {
+    if (view === currentView) {
+      document.getElementById('app-body').scrollTop = 0;
+      return;
+    }
+    if (pushHistory && MAIN_TABS.includes(view)) {
+      historyStack = [];
+    } else if (pushHistory) {
+      historyStack.push(currentView);
+    }
+    currentView = view;
+    render();
+    document.getElementById('app-body').scrollTop = 0;
+  }
+
+  function goBack() {
+    if (historyStack.length > 0) {
+      currentView = historyStack.pop();
+    } else {
+      currentView = 'home';
+    }
+    render();
+    document.getElementById('app-body').scrollTop = 0;
+  }
+
+  // ---------------- Header Renderer ----------------
+  function renderHeader() {
+    const header = document.getElementById('app-header');
+    const status = document.getElementById('status-bar');
+    const titles = {
+      home: ['ایده همراه', 'دستیار هوشمند مبلغ و سخنران'],
+      ideas: ['ایده‌پرداز سخنرانی', 'موضوعات نو، چالشی و بسته‌ها'],
+      occasions: ['بانک مناسبت‌ها', 'مذهبی، ملی، فرهنگی و اجتماعی'],
+      library: ['کتابخانه محتوا', 'آیات، روایات، حکایات و شبهات'],
+      more: ['ابزارها و امکانات', 'طراحی ساختار، تقویم و معنویات'],
+      structure: ['طراحی ساختار سخنرانی', 'نقشه زمان‌بندی‌شده منبر'],
+      audience: ['مخاطب‌شناسی', 'متناسب‌سازی ادبیات و محتوا'],
+      calendar: ['تقویم تبلیغی', 'برنامه‌ریزی جلسات ماه ' + APP_DATA.jalaliMonth.name],
+      spiritual: ['دعاها و معنویات', 'ادعیه، زیارات، اذکار و مناجات'],
+      tools: ['ابزارهای کاربردی مبلغ', 'ماشین‌حساب، یادداشت و چک‌لیست'],
+      creative: ['بخش‌های خلاقانه', 'چالش هفتگی و ایده‌های ویژه'],
+      saved: ['آرشیو ذخیره‌شده‌ها', toFaDigits(state.bookmarks.length) + ' مورد ذخیره شده']
+    };
+    const [title, sub] = titles[currentView] || titles.home;
+    const isHome = currentView === 'home';
+    const isSub = !MAIN_TABS.includes(currentView);
+
+    header.className = 'app-header' + (isHome ? '' : '');
+    status.className = 'status-bar';
+
+    const rightBtn = isSub
+      ? `<button class="icon-btn" onclick="App.goBack()" aria-label="بازگشت">${ICONS.back}</button>`
+      : `<button class="icon-btn" onclick="App.go('saved')" aria-label="ذخیره‌شده‌ها">${ICONS.bookmark}${state.bookmarks.length ? '<span class="badge-dot"></span>' : ''}</button>`;
+
+    const leftBtn = isHome
+      ? `<button class="icon-btn" onclick="App.go('creative')" aria-label="ایده‌های خلاقانه">${ICONS.spark}</button>`
+      : `<button class="icon-btn" onclick="App.go('home')" aria-label="صفحه اصلی">${ICONS.home}</button>`;
+
+    header.innerHTML = `
+      <div class="header-side">${rightBtn}</div>
+      <div class="header-title-wrap">
+        <div class="header-title">${esc(title)}</div>
+        <div class="header-sub">${esc(sub)}</div>
+      </div>
+      <div class="header-side" style="justify-content:flex-end;">${leftBtn}</div>
+    `;
+  }
+
+  function renderBottomNav() {
+    const activeTab = MAIN_TABS.includes(currentView) ? currentView : 'more';
+    const items = [
+      { id: 'home', label: 'خانه', icon: ICONS.home },
+      { id: 'ideas', label: 'ایده‌پرداز', icon: ICONS.bulb },
+      { id: 'occasions', label: 'مناسبت‌ها', icon: ICONS.calendar },
+      { id: 'library', label: 'کتابخانه', icon: ICONS.book },
+      { id: 'more', label: 'ابزارها', icon: ICONS.grid }
+    ];
+    document.getElementById('bottom-nav').innerHTML = items.map(it => `
+      <button class="nav-item ${activeTab === it.id ? 'active' : ''}" onclick="App.go('${it.id}')">
+        <span class="nav-icon-wrap">${it.icon}</span>
+        <span>${it.label}</span>
+      </button>
+    `).join('');
+  }
+
+  // ---------------- VIEW 1: DASHBOARD ----------------
+  function viewHome() {
+    const dailyIdea = APP_DATA.ideas.find(i => i.id === APP_DATA.meta.dailyIdeaId) || APP_DATA.ideas[0];
+    const dailyVerse = APP_DATA.verses[0];
+    const dailyHadith = APP_DATA.hadiths[0];
+    const dailyStory = APP_DATA.stories[9];
+    const upcomingOcc = APP_DATA.occasions.slice(0, 5);
+
+    return `
+      <div class="view-enter">
+        <div class="hero-banner">
+          <div class="hero-top">
+            <div>
+              <div class="hero-greeting">سلام و ادب، ${esc(state.userName)}</div>
+              <div class="hero-date">${ICONS.clock} ${esc(APP_DATA.meta.todayJalali)} • ${esc(APP_DATA.meta.todayHijri)}</div>
+            </div>
+            <span class="badge gold" style="background:rgba(255,255,255,0.14);color:#F4DC9A;border:1px solid rgba(255,255,255,0.2);">${toFaDigits(state.sessions.length)} جلسه پیش رو</span>
+          </div>
+          <div class="hero-occasion-pill" onclick="App.openOccasion('occ-1')" style="cursor:pointer;">
+            ${ICONS.spark} مناسبت امروز: ${esc(APP_DATA.meta.todayOccasion)}
+          </div>
+          <div class="daily-topic-card" onclick="App.openIdea('${dailyIdea.id}')">
+            <div class="daily-topic-label">
+              <span>پیشنهاد موضوع سخنرانی روز</span>
+              <span>مشاهده کامل ←</span>
+            </div>
+            <div class="daily-topic-title">${esc(dailyIdea.title)}</div>
+            <div class="daily-topic-meta">
+              <span>${ICONS.clock} ${esc(dailyIdea.duration)}</span>
+              <span>• سطح: ${esc(dailyIdea.difficulty)}</span>
+              <span>• ${esc(dailyIdea.audience)}</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="pad">
+          <div class="section-head">
+            <h2 class="section-title"><span class="dot"></span>دسترسی سریع</h2>
+          </div>
+          <div class="quick-grid">
+            <button class="quick-tile" onclick="App.go('structure')">
+              <span class="quick-icon ic-teal">${ICONS.layers}</span>
+              <span>طراحی ساختار</span>
+            </button>
+            <button class="quick-tile" onclick="App.go('ideas')">
+              <span class="quick-icon ic-gold">${ICONS.bulb}</span>
+              <span>ایده‌پرداز</span>
+            </button>
+            <button class="quick-tile" onclick="App.go('audience')">
+              <span class="quick-icon ic-emerald">${ICONS.users}</span>
+              <span>مخاطب‌شناسی</span>
+            </button>
+            <button class="quick-tile" onclick="App.go('calendar')">
+              <span class="quick-icon ic-navy">${ICONS.calendar}</span>
+              <span>تقویم تبلیغی</span>
+            </button>
+            <button class="quick-tile" onclick="App.go('spiritual')">
+              <span class="quick-icon ic-info">${ICONS.moon}</span>
+              <span>دعا و معنویات</span>
+            </button>
+            <button class="quick-tile" onclick="App.go('tools')">
+              <span class="quick-icon ic-teal">${ICONS.wrench}</span>
+              <span>ابزارهای مبلغ</span>
+            </button>
+            <button class="quick-tile" onclick="App.go('creative')">
+              <span class="quick-icon ic-gold">${ICONS.spark}</span>
+              <span>خلاقانه و چالش</span>
+            </button>
+            <button class="quick-tile" onclick="App.go('saved')">
+              <span class="quick-icon ic-emerald">${ICONS.bookmark}</span>
+              <span>ذخیره‌شده‌ها</span>
+            </button>
+          </div>
+
+          <div class="card mt-3" style="background:linear-gradient(135deg,#FBF5E6,#FFF);border-color:#ECDAB0;">
+            <div style="display:flex;align-items:center;gap:8px;margin-bottom:5px;">
+              <span class="badge gold">ایده تبلیغی روز</span>
+            </div>
+            <p style="font-size:12.5px;line-height:1.8;color:var(--navy);">${esc(APP_DATA.meta.dailyTip)}</p>
+          </div>
+
+          <div class="section-head mt-4">
+            <h2 class="section-title"><span class="dot"></span>آیه منتخب روز</h2>
+            <button class="section-link" onclick="App.openLibraryTab('verses')">همه آیات ${ICONS.chevronLeft}</button>
+          </div>
+          <div class="verse-card">
+            <div class="arabic-text">${esc(dailyVerse.arabic)}</div>
+            <div class="trans-text">${esc(dailyVerse.trans)}</div>
+            <div class="card-actions">
+              <span class="source-tag">${esc(dailyVerse.ref)}</span>
+              <div class="action-group">
+                <button class="mini-btn ${isBookmarked(dailyVerse.id) ? 'active' : ''}" onclick="App.toggleBookmark('${dailyVerse.id}','آیه')">
+                  ${isBookmarked(dailyVerse.id) ? ICONS.bookmarkFill : ICONS.bookmark}
+                </button>
+                <button class="mini-btn" onclick="App.copyTextById('verse','${dailyVerse.id}')">${ICONS.copy} کپی</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="section-head mt-4">
+            <h2 class="section-title"><span class="dot"></span>حدیث منتخب روز</h2>
+            <button class="section-link" onclick="App.openLibraryTab('hadiths')">همه روایات ${ICONS.chevronLeft}</button>
+          </div>
+          <div class="hadith-card">
+            <div class="arabic-text">${esc(dailyHadith.arabic)}</div>
+            <div class="trans-text">${esc(dailyHadith.trans)}</div>
+            <div style="font-size:11px;color:var(--text-muted);margin-top:4px;">${esc(dailyHadith.speaker)}</div>
+            <div class="card-actions">
+              <span class="source-tag">${esc(dailyHadith.ref)}</span>
+              <div class="action-group">
+                <button class="mini-btn ${isBookmarked(dailyHadith.id) ? 'active' : ''}" onclick="App.toggleBookmark('${dailyHadith.id}','حدیث')">
+                  ${isBookmarked(dailyHadith.id) ? ICONS.bookmarkFill : ICONS.bookmark}
+                </button>
+                <button class="mini-btn" onclick="App.copyTextById('hadith','${dailyHadith.id}')">${ICONS.copy} کپی</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="section-head mt-4">
+            <h2 class="section-title"><span class="dot"></span>مناسبت‌های پیش رو</h2>
+            <button class="section-link" onclick="App.go('occasions')">مشاهده همه ${ICONS.chevronLeft}</button>
+          </div>
+          <div class="h-scroll">
+            ${upcomingOcc.map(occ => `
+              <div class="occasion-mini" onclick="App.openOccasion('${occ.id}')">
+                <div class="occasion-mini-date">${esc(occ.dateLabel)} • ${esc(occ.calendarType)}</div>
+                <div class="occasion-mini-title">${esc(occ.title)}</div>
+                <div style="font-size:11px;color:var(--text-soft);margin-top:6px;">${toFaDigits(occ.topics.length)} موضوع پیشنهادی ←</div>
+              </div>
+            `).join('')}
+          </div>
+
+          <div class="section-head mt-4">
+            <h2 class="section-title"><span class="dot"></span>نکته تربیتی و تمثیل روز</h2>
+            <button class="section-link" onclick="App.openLibraryTab('stories')">همه حکایت‌ها ${ICONS.chevronLeft}</button>
+          </div>
+          <div class="card card-interactive" onclick="App.openStory('${dailyStory.id}')">
+            <span class="badge teal mb-2">${esc(dailyStory.category)}</span>
+            <div class="idea-title">${esc(dailyStory.title)}</div>
+            <p class="idea-desc">${esc(dailyStory.text)}</p>
+            <div style="margin-top:8px;padding:7px 10px;background:var(--emerald-light);border-radius:10px;font-size:11.5px;color:var(--emerald);font-weight:700;">
+              پیام کاربردی: ${esc(dailyStory.moral)}
+            </div>
+          </div>
+
+          <div class="section-head mt-4">
+            <h2 class="section-title"><span class="dot"></span>بسته‌های آماده سخنرانی</h2>
+            <button class="section-link" onclick="App.openIdeasTab('packages')">همه بسته‌ها ${ICONS.chevronLeft}</button>
+          </div>
+          <div class="package-card" onclick="App.openPackage('pkg1')" style="cursor:pointer;">
+            <span class="badge gold" style="background:rgba(201,162,75,0.22);color:#F4DC9A;">پیشنهاد ویژه</span>
+            <div style="font-size:15px;font-weight:800;margin-top:8px;">${esc(APP_DATA.packages[0].title)}</div>
+            <div style="font-size:12px;opacity:0.82;margin-top:3px;">مناسب ${esc(APP_DATA.packages[0].audience)} • ${esc(APP_DATA.packages[0].duration)}</div>
+            <div style="font-size:11.5px;color:#F4DC9A;margin-top:10px;font-weight:700;">شامل آیه، روایت، داستان مستند و ساختار ←</div>
+          </div>
+
+          <div class="card mt-3" onclick="App.go('creative')" style="cursor:pointer;border-right:4px solid var(--gold);">
+            <div style="display:flex;align-items:center;justify-content:space-between;">
+              <span class="badge gold">چالش تبلیغی هفته</span>
+              <span class="badge ${state.challengeDone ? 'emerald' : 'info'}">${state.challengeDone ? 'تکمیل شده' : 'فعال'}</span>
+            </div>
+            <div class="idea-title mt-2">${esc(APP_DATA.creative.weeklyChallenge.title)}</div>
+            <p class="idea-desc">${esc(APP_DATA.creative.weeklyChallenge.desc)}</p>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  // ---------------- VIEW 2: IDEA GENERATOR ----------------
+  function viewIdeas() {
+    const cats = ['همه', 'خانواده و سبک زندگی', 'موضوعات روز و اجتماعی', 'اعتقادی و کلامی', 'اخلاقی و تربیتی', 'جوانان و نوجوانان', 'مناسبتی و مذهبی'];
+    const filtered = APP_DATA.ideas.filter(item => {
+      const catOk = filters.ideasCat === 'همه' || item.category === filters.ideasCat;
+      const q = filters.ideasQuery.trim().toLowerCase();
+      const qOk = !q || (item.title + ' ' + item.summary + ' ' + item.audience + ' ' + item.tags.join(' ')).toLowerCase().includes(q);
+      return catOk && qOk;
+    });
+
+    let bodyHtml = '';
+    if (filters.ideasTab === 'all') {
+      bodyHtml = `
+        <div class="search-box mt-3">
+          ${ICONS.search}
+          <input id="ideas-search" class="search-input" type="search" placeholder="جست‌وجوی موضوع، شبهه، مخاطب..." value="${esc(filters.ideasQuery)}" oninput="App.setFilter('ideasQuery', this.value)">
+          ${filters.ideasQuery ? `<button class="search-clear" onclick="App.setFilter('ideasQuery','')">${ICONS.close}</button>` : ''}
+        </div>
+        <div class="chips-row mt-2">
+          ${cats.map(c => `<button class="chip ${filters.ideasCat === c ? 'active' : ''}" onclick="App.setFilter('ideasCat','${c}')">${esc(c)}</button>`).join('')}
+        </div>
+        <div style="font-size:11.5px;color:var(--text-soft);margin:8px 2px;">${toFaDigits(filtered.length)} ایده کاربردی یافت شد</div>
+        <div class="card-list">
+          ${filtered.length ? filtered.map(ideaCardHtml).join('') : emptyStateHtml('ایده‌ای با این جست‌وجو یافت نشد', 'عبارت جست‌وجو یا فیلتر دسته‌بندی را تغییر دهید.')}
+        </div>
+      `;
+    } else if (filters.ideasTab === 'youth') {
+      bodyHtml = `
+        <div class="card mt-3" style="background:var(--teal-light);border-color:#BFE2E2;">
+          <div style="font-size:13px;font-weight:800;color:var(--teal-dark);">۱۰ ایده ویژه نوجوانان و جوانان</div>
+          <div style="font-size:11.5px;color:var(--text-muted);margin-top:2px;">موضوعات صمیمی، غیرتکراری و متناسب با دغدغه نسل جدید</div>
+        </div>
+        <div class="card-list mt-3">
+          ${APP_DATA.youthIdeas.map((t, idx) => `
+            <div class="card" style="display:flex;gap:10px;align-items:flex-start;">
+              <span class="outline-num teal">${toFaDigits(idx + 1)}</span>
+              <div style="flex:1;">
+                <div style="font-size:13px;font-weight:700;color:var(--navy);line-height:1.6;">${esc(t)}</div>
+                <div style="margin-top:7px;display:flex;gap:6px;">
+                  <button class="mini-btn" onclick="App.sendToStructure('${esc(t)}','نوجوانان')">طراحی ساختار</button>
+                  <button class="mini-btn" onclick="App.copyTextById('youth', ${idx})">${ICONS.copy} کپی</button>
+                </div>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    } else if (filters.ideasTab === 'family') {
+      bodyHtml = `
+        <div class="card mt-3" style="background:var(--gold-soft);border-color:#ECDAB0;">
+          <div style="font-size:13px;font-weight:800;color:var(--gold-dark);">۱۰ موضوع خانواده و سبک زندگی</div>
+          <div style="font-size:11.5px;color:var(--text-muted);margin-top:2px;">کاربردی برای جلسات خانوادگی، مساجد و مشاوره عمومی</div>
+        </div>
+        <div class="card-list mt-3">
+          ${APP_DATA.familyTopics.map((t, idx) => `
+            <div class="card" style="display:flex;gap:10px;align-items:flex-start;">
+              <span class="outline-num gold">${toFaDigits(idx + 1)}</span>
+              <div style="flex:1;">
+                <div style="font-size:13px;font-weight:700;color:var(--navy);line-height:1.6;">${esc(t)}</div>
+                <div style="margin-top:7px;display:flex;gap:6px;">
+                  <button class="mini-btn" onclick="App.sendToStructure('${esc(t)}','خانواده‌ها')">طراحی ساختار</button>
+                  <button class="mini-btn" onclick="App.copyTextById('family', ${idx})">${ICONS.copy} کپی</button>
+                </div>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    } else if (filters.ideasTab === 'packages') {
+      bodyHtml = `
+        <div class="card-list mt-3">
+          ${APP_DATA.packages.map(p => `
+            <div class="package-card" onclick="App.openPackage('${p.id}')" style="cursor:pointer;">
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <span class="badge" style="background:rgba(255,255,255,0.14);color:#fff;border:none;">${esc(p.occasion)}</span>
+                <span style="font-size:11px;color:#F4DC9A;font-weight:700;">${esc(p.duration)}</span>
+              </div>
+              <div style="font-size:15px;font-weight:800;margin-top:8px;">${esc(p.title)}</div>
+              <div style="font-size:12px;opacity:0.8;margin-top:3px;">مخاطب: ${esc(p.audience)} • ${toFaDigits(p.contents.length)} بخش آماده</div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    return `
+      <div class="pad view-enter">
+        <div class="seg-tabs">
+          <button class="seg-tab ${filters.ideasTab === 'all' ? 'active' : ''}" onclick="App.setFilter('ideasTab','all')">ایده‌ها (${toFaDigits(APP_DATA.ideas.length)})</button>
+          <button class="seg-tab ${filters.ideasTab === 'youth' ? 'active' : ''}" onclick="App.setFilter('ideasTab','youth')">جوانان</button>
+          <button class="seg-tab ${filters.ideasTab === 'family' ? 'active' : ''}" onclick="App.setFilter('ideasTab','family')">خانواده</button>
+          <button class="seg-tab ${filters.ideasTab === 'packages' ? 'active' : ''}" onclick="App.setFilter('ideasTab','packages')">بسته‌ها</button>
+        </div>
+        ${bodyHtml}
+      </div>
+    `;
+  }
+
+  function ideaCardHtml(it) {
+    return `
+      <div class="idea-card ${esc(it.color)}" onclick="App.openIdea('${it.id}')" style="cursor:pointer;">
+        <div class="idea-badges">
+          <span class="badge teal">${esc(it.category)}</span>
+          <span class="badge ${it.difficulty === 'پیشرفته' ? 'danger' : it.difficulty === 'متوسط' ? 'gold' : 'emerald'}">${esc(it.difficulty)}</span>
+        </div>
+        <div class="idea-title">${esc(it.title)}</div>
+        <div class="idea-desc">${esc(it.summary)}</div>
+        <div class="idea-meta-row">
+          <span>${ICONS.clock} ${esc(it.duration)}</span>
+          <span>• ${esc(it.audience)}</span>
+        </div>
+        <div class="card-actions" onclick="event.stopPropagation();">
+          <button class="mini-btn primary" onclick="App.openIdea('${it.id}')">جزئیات و ساختار</button>
+          <div class="action-group">
+            <button class="mini-btn ${isBookmarked(it.id) ? 'active' : ''}" onclick="App.toggleBookmark('${it.id}','ایده')">
+              ${isBookmarked(it.id) ? ICONS.bookmarkFill : ICONS.bookmark}
+            </button>
+            <button class="mini-btn" onclick="App.addReadySpeech('${it.id}')">${ICONS.plus} برنامه</button>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  // ---------------- VIEW 3: OCCASIONS ----------------
+  function viewOccasions() {
+    const cats = ['همه', 'ولادت‌ها و شهادت‌های اهل‌بیت (ع)', 'مناسبت‌های ماه‌های قمری', 'مناسبت‌های ملی و تاریخی', 'مناسبت‌های مرتبط با جوانان و نوجوانان', 'مناسبت‌های ویژه خانواده و تربیت'];
+    const list = APP_DATA.occasions.filter(o => {
+      const catOk = filters.occCat === 'همه' || o.category === filters.occCat;
+      const q = filters.occQuery.trim().toLowerCase();
+      const qOk = !q || (o.title + ' ' + o.intro + ' ' + o.dateLabel).toLowerCase().includes(q);
+      return catOk && qOk;
+    });
+
+    return `
+      <div class="pad view-enter">
+        <div class="search-box">
+          ${ICONS.search}
+          <input class="search-input" type="search" placeholder="جست‌وجوی مناسبت، ماه قمری یا شمسی..." value="${esc(filters.occQuery)}" oninput="App.setFilter('occQuery', this.value)">
+          ${filters.occQuery ? `<button class="search-clear" onclick="App.setFilter('occQuery','')">${ICONS.close}</button>` : ''}
+        </div>
+        <div class="chips-row mt-2">
+          ${cats.map(c => `<button class="chip ${filters.occCat === c ? 'active' : ''}" onclick="App.setFilter('occCat','${c}')">${esc(c)}</button>`).join('')}
+        </div>
+        <div class="card-list mt-3">
+          ${list.length ? list.map(o => `
+            <div class="card card-interactive" onclick="App.openOccasion('${o.id}')">
+              <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
+                <span class="badge gold">${esc(o.dateLabel)} • ${esc(o.calendarType)}</span>
+                <button class="mini-btn ${isBookmarked(o.id) ? 'active' : ''}" onclick="event.stopPropagation();App.toggleBookmark('${o.id}','مناسبت')">
+                  ${isBookmarked(o.id) ? ICONS.bookmarkFill : ICONS.bookmark}
+                </button>
+              </div>
+              <div class="idea-title">${esc(o.title)}</div>
+              <div class="idea-desc">${esc(o.intro)}</div>
+              <div class="idea-meta-row">
+                <span class="badge teal">${toFaDigits(o.topics.length)} موضوع پیشنهادی</span>
+                <span class="badge emerald">آیه، روایت، داستان و ساختار</span>
+              </div>
+            </div>
+          `).join('') : emptyStateHtml('مناسبتی یافت نشد', 'فیلتر یا عبارت جست‌وجو را تغییر دهید.')}
+        </div>
+      </div>
+    `;
+  }
+
+  // ---------------- VIEW 4: CONTENT LIBRARY ----------------
+  function viewLibrary() {
+    const q = filters.libQuery.trim().toLowerCase();
+    let contentHtml = '';
+
+    if (filters.libTab === 'verses') {
+      const items = APP_DATA.verses.filter(v => !q || (v.topic + ' ' + v.trans + ' ' + v.ref + ' ' + v.arabic).toLowerCase().includes(q));
+      contentHtml = items.length ? items.map(v => `
+        <div class="verse-card">
+          <span class="badge emerald mb-2">${esc(v.topic)}</span>
+          <div class="arabic-text">${esc(v.arabic)}</div>
+          <div class="trans-text">${esc(v.trans)}</div>
+          <div class="card-actions">
+            <span class="source-tag">${esc(v.ref)}</span>
+            <div class="action-group">
+              <button class="mini-btn ${isBookmarked(v.id) ? 'active' : ''}" onclick="App.toggleBookmark('${v.id}','آیه')">${isBookmarked(v.id) ? ICONS.bookmarkFill : ICONS.bookmark}</button>
+              <button class="mini-btn" onclick="App.copyTextById('verse','${v.id}')">${ICONS.copy} کپی</button>
+            </div>
+          </div>
+        </div>
+      `).join('') : emptyStateHtml('آیه‌ای یافت نشد', 'واژه کلیدی دیگری را امتحان کنید.');
+    } else if (filters.libTab === 'hadiths') {
+      const items = APP_DATA.hadiths.filter(h => !q || (h.topic + ' ' + h.trans + ' ' + h.speaker + ' ' + h.ref).toLowerCase().includes(q));
+      contentHtml = items.length ? items.map(h => `
+        <div class="hadith-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+            <span class="badge gold">${esc(h.topic)}</span>
+            <span style="font-size:10.5px;color:var(--text-muted);">${esc(h.speaker)}</span>
+          </div>
+          <div class="arabic-text">${esc(h.arabic)}</div>
+          <div class="trans-text">${esc(h.trans)}</div>
+          <div style="font-size:10.5px;color:#826018;margin-top:6px;">وضعیت اعتبار: ${esc(h.status)}</div>
+          <div class="card-actions">
+            <span class="source-tag">${esc(h.ref)}</span>
+            <div class="action-group">
+              <button class="mini-btn ${isBookmarked(h.id) ? 'active' : ''}" onclick="App.toggleBookmark('${h.id}','حدیث')">${isBookmarked(h.id) ? ICONS.bookmarkFill : ICONS.bookmark}</button>
+              <button class="mini-btn" onclick="App.copyTextById('hadith','${h.id}')">${ICONS.copy} کپی</button>
+            </div>
+          </div>
+        </div>
+      `).join('') : emptyStateHtml('روایتی یافت نشد', 'عبارت جست‌وجو را تغییر دهید.');
+    } else if (filters.libTab === 'stories') {
+      const items = APP_DATA.stories.filter(s => !q || (s.title + ' ' + s.text + ' ' + s.category).toLowerCase().includes(q));
+      contentHtml = items.length ? items.map(s => `
+        <div class="card card-interactive" onclick="App.openStory('${s.id}')">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <span class="badge teal">${esc(s.category)}</span>
+            <span style="font-size:10.5px;color:var(--text-soft);">${esc(s.source)}</span>
+          </div>
+          <div class="idea-title mt-2">${esc(s.title)}</div>
+          <p class="idea-desc">${esc(s.text)}</p>
+          <div class="card-actions" onclick="event.stopPropagation();">
+            <span style="font-size:11px;color:var(--emerald);font-weight:700;">مشاهده پیام تربیتی ←</span>
+            <div class="action-group">
+              <button class="mini-btn ${isBookmarked(s.id) ? 'active' : ''}" onclick="App.toggleBookmark('${s.id}','داستان')">${isBookmarked(s.id) ? ICONS.bookmarkFill : ICONS.bookmark}</button>
+              <button class="mini-btn" onclick="App.copyTextById('story','${s.id}')">${ICONS.copy}</button>
+            </div>
+          </div>
+        </div>
+      `).join('') : emptyStateHtml('حکایتی یافت نشد', 'واژه دیگری جست‌وجو کنید.');
+    } else if (filters.libTab === 'intros') {
+      const items = APP_DATA.intros.filter(i => !q || (i.style + ' ' + i.text).toLowerCase().includes(q));
+      contentHtml = items.length ? items.map((i, idx) => `
+        <div class="card">
+          <span class="badge navy mb-2">مقدمه ${toFaDigits(idx + 1)} • ${esc(i.style)}</span>
+          <p style="font-size:13px;line-height:1.85;color:var(--navy);">${esc(i.text)}</p>
+          <div class="card-actions">
+            <button class="mini-btn" onclick="App.copyTextById('intro','${i.id}')">${ICONS.copy} کپی متن مقدمه</button>
+          </div>
+        </div>
+      `).join('') : emptyStateHtml('مقدمه‌ای یافت نشد', 'عبارت جست‌وجو را تغییر دهید.');
+    } else if (filters.libTab === 'challenges') {
+      const items = APP_DATA.challenges.filter(c => !q || (c.q + ' ' + c.answer + ' ' + c.category).toLowerCase().includes(q));
+      contentHtml = items.length ? items.map(c => `
+        <div class="card" style="border-right:4px solid var(--navy);">
+          <div style="display:flex;gap:6px;margin-bottom:6px;">
+            <span class="badge info">${esc(c.category)}</span>
+            <span class="badge ${c.level === 'پیشرفته' ? 'danger' : 'gold'}">${esc(c.level)}</span>
+          </div>
+          <div class="idea-title">${esc(c.q)}</div>
+          <details class="mt-2">
+            <summary style="cursor:pointer;font-size:12px;font-weight:700;color:var(--teal-dark);">مشاهده پاسخ مستدل و کوتاه</summary>
+            <p style="margin-top:7px;padding:10px;background:var(--surface-2);border-radius:10px;font-size:12.5px;line-height:1.8;">${esc(c.answer)}</p>
+          </details>
+        </div>
+      `).join('') : emptyStateHtml('موضوع چالشی یافت نشد', 'عبارت دیگری جست‌وجو کنید.');
+    }
+
+    return `
+      <div class="pad view-enter">
+        <div class="seg-tabs">
+          <button class="seg-tab ${filters.libTab === 'verses' ? 'active' : ''}" onclick="App.setFilter('libTab','verses')">آیات</button>
+          <button class="seg-tab ${filters.libTab === 'hadiths' ? 'active' : ''}" onclick="App.setFilter('libTab','hadiths')">روایات</button>
+          <button class="seg-tab ${filters.libTab === 'stories' ? 'active' : ''}" onclick="App.setFilter('libTab','stories')">حکایات</button>
+          <button class="seg-tab ${filters.libTab === 'intros' ? 'active' : ''}" onclick="App.setFilter('libTab','intros')">مقدمه</button>
+          <button class="seg-tab ${filters.libTab === 'challenges' ? 'active' : ''}" onclick="App.setFilter('libTab','challenges')">شبهات</button>
+        </div>
+        <div class="search-box mt-3">
+          ${ICONS.search}
+          <input class="search-input" type="search" placeholder="جست‌وجو در این بخش..." value="${esc(filters.libQuery)}" oninput="App.setFilter('libQuery', this.value)">
+          ${filters.libQuery ? `<button class="search-clear" onclick="App.setFilter('libQuery','')">${ICONS.close}</button>` : ''}
+        </div>
+        <div class="card-list mt-3">${contentHtml}</div>
+      </div>
+    `;
+  }
+
+  // ---------------- VIEW 5: MORE HUB ----------------
+  function viewMore() {
+    const checkDone = Object.values(state.checklist).filter(Boolean).length;
+    return `
+      <div class="pad view-enter">
+        <div class="grid-2">
+          <div class="stat-pill"><strong>${toFaDigits(state.bookmarks.length)}</strong><span>محتوای ذخیره‌شده</span></div>
+          <div class="stat-pill"><strong>${toFaDigits(state.readySpeeches.length)}</strong><span>سخنرانی آماده</span></div>
+        </div>
+
+        <div class="menu-group-title">برنامه‌ریزی و طراحی سخنرانی</div>
+        <div class="menu-list">
+          <button class="menu-row" onclick="App.go('structure')">
+            <span class="menu-row-icon ic-teal">${ICONS.layers}</span>
+            <span class="menu-row-body"><div class="menu-row-title">طراحی ساختار سخنرانی</div><div class="menu-row-sub">تولید نقشه ۱۳ بخشی با زمان‌بندی دقیق</div></span>
+            <span class="menu-row-arrow">${ICONS.chevronLeft}</span>
+          </button>
+          <button class="menu-row" onclick="App.go('audience')">
+            <span class="menu-row-icon ic-emerald">${ICONS.users}</span>
+            <span class="menu-row-body"><div class="menu-row-title">مخاطب‌شناسی (۱۰ گروه)</div><div class="menu-row-sub">تنظیم لحن، ادبیات و موضوع برای هر قشر</div></span>
+            <span class="menu-row-arrow">${ICONS.chevronLeft}</span>
+          </button>
+          <button class="menu-row" onclick="App.go('calendar')">
+            <span class="menu-row-icon ic-navy">${ICONS.calendar}</span>
+            <span class="menu-row-body"><div class="menu-row-title">تقویم تبلیغی تعاملی</div><div class="menu-row-sub">${toFaDigits(state.sessions.length)} جلسه ثبت‌شده در ${esc(APP_DATA.jalaliMonth.name)}</div></span>
+            <span class="menu-row-arrow">${ICONS.chevronLeft}</span>
+          </button>
+        </div>
+
+        <div class="menu-group-title">معنویت، خلاقیت و ابزارها</div>
+        <div class="menu-list">
+          <button class="menu-row" onclick="App.go('spiritual')">
+            <span class="menu-row-icon ic-info">${ICONS.moon}</span>
+            <span class="menu-row-body"><div class="menu-row-title">دعاها و محتوای معنوی</div><div class="menu-row-sub">دعای روز، زیارات، آیات آرامش و مناجات</div></span>
+            <span class="menu-row-arrow">${ICONS.chevronLeft}</span>
+          </button>
+          <button class="menu-row" onclick="App.go('creative')">
+            <span class="menu-row-icon ic-gold">${ICONS.spark}</span>
+            <span class="menu-row-body"><div class="menu-row-title">بخش‌های خلاقانه و چالش هفته</div><div class="menu-row-sub">منبر ۵ دقیقه‌ای، یک آیه چند ایده، فضای مجازی</div></span>
+            <span class="menu-row-arrow">${ICONS.chevronLeft}</span>
+          </button>
+          <button class="menu-row" onclick="App.go('tools')">
+            <span class="menu-row-icon ic-teal">${ICONS.wrench}</span>
+            <span class="menu-row-body"><div class="menu-row-title">ابزارهای کاربردی مبلغ</div><div class="menu-row-sub">ماشین‌حساب زمان، یادداشت، چک‌لیست (${toFaDigits(checkDone)}/${toFaDigits(APP_DATA.checklistItems.length)})</div></span>
+            <span class="menu-row-arrow">${ICONS.chevronLeft}</span>
+          </button>
+          <button class="menu-row" onclick="App.go('saved')">
+            <span class="menu-row-icon ic-emerald">${ICONS.bookmark}</span>
+            <span class="menu-row-body"><div class="menu-row-title">آرشیو ذخیره‌شده‌ها</div><div class="menu-row-sub">مدیریت سریع موارد منتخب و نشان‌شده</div></span>
+            <span class="menu-row-arrow">${ICONS.chevronLeft}</span>
+          </button>
+        </div>
+
+        <div class="disclaimer-note mt-3">
+          این نسخه، یک نمونه اولیه تعاملی (Prototype) کاملاً محلی است. تمام داده‌ها در حافظه مرورگر شما (LocalStorage) ذخیره می‌شوند و هیچ اتصال سروری یا هوش مصنوعی آنلاین برقرار نیست.
+        </div>
+      </div>
+    `;
+  }
+
+  // ---------------- VIEW 6: STRUCTURE DESIGNER ----------------
+  function viewStructure() {
+    const f = filters.structForm;
+    const res = filters.structResult;
+    const audiences = APP_DATA.audiences.map(a => a.name);
+
+    return `
+      <div class="pad view-enter">
+        <div class="card">
+          <div class="field">
+            <label for="st-topic">موضوع سخنرانی</label>
+            <input id="st-topic" class="input" type="text" value="${esc(f.topic)}" oninput="App.updateStructForm('topic', this.value)" placeholder="مثلاً: توکل فعال در شرایط سخت">
+          </div>
+          <div class="grid-2">
+            <div class="field">
+              <label for="st-aud">گروه مخاطب</label>
+              <select id="st-aud" class="select" onchange="App.updateStructForm('audience', this.value)">
+                ${audiences.map(a => `<option ${f.audience === a ? 'selected' : ''}>${esc(a)}</option>`).join('')}
+              </select>
+            </div>
+            <div class="field">
+              <label for="st-dur">زمان ارائه (دقیقه)</label>
+              <select id="st-dur" class="select" onchange="App.updateStructForm('duration', Number(this.value))">
+                ${[10, 15, 20, 25, 30, 40, 45].map(m => `<option value="${m}" ${Number(f.duration) === m ? 'selected' : ''}>${toFaDigits(m)} دقیقه</option>`).join('')}
+              </select>
+            </div>
+          </div>
+          <button class="btn btn-primary btn-block" onclick="App.generateStructure()">
+            ${ICONS.layers} تولید نقشه و ساختار پیشنهادی
+          </button>
+        </div>
+
+        ${filters.structLoading ? `
+          <div class="mt-3">
+            <div class="shimmer-box"></div>
+            <div class="shimmer-box"></div>
+            <div class="shimmer-box"></div>
+          </div>
+        ` : res ? renderStructureResult(res) : `
+          <div class="empty-state mt-2">
+            <div class="empty-icon">${ICONS.layers}</div>
+            <h4>ساختار آماده تولید است</h4>
+            <p>موضوع، مخاطب و زمان جلسه را انتخاب کنید و دکمه «تولید نقشه» را بزنید تا ساختار کامل ۱۳ بخشی نمایش داده شود.</p>
+          </div>
+        `}
+      </div>
+    `;
+  }
+
+  function renderStructureResult(res) {
+    const colors = ['teal', 'emerald', 'gold', 'navy'];
+    return `
+      <div class="card mt-3" style="border-top:4px solid var(--gold);">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">
+          <div>
+            <span class="badge gold">ساختار پیشنهادی</span>
+            <h3 class="idea-title mt-1">${esc(res.title)}</h3>
+            <div style="font-size:11.5px;color:var(--text-muted);">مخاطب: ${esc(res.audience)} • زمان کل: ${toFaDigits(res.duration)} دقیقه</div>
+          </div>
+          <button class="mini-btn" onclick="App.copyStructure()">${ICONS.copy}</button>
+        </div>
+        <div class="time-bar-seg">
+          <div style="width:16%;background:var(--navy);" title="مقدمه"></div>
+          <div style="width:14%;background:var(--emerald);" title="آیه/روایت"></div>
+          <div style="width:48%;background:var(--teal);" title="سه محور اصلی و مثال"></div>
+          <div style="width:22%;background:var(--gold);" title="جمع‌بندی و پیام نهایی"></div>
+        </div>
+        <div style="display:flex;justify-content:space-between;font-size:10px;color:var(--text-soft);">
+          <span>مقدمه</span><span>سند دینی</span><span>بدنه و داستان</span><span>جمع‌بندی</span>
+        </div>
+      </div>
+
+      <div class="mt-3">
+        ${res.steps.map((st, idx) => `
+          <div class="outline-step">
+            <span class="outline-num ${colors[idx % colors.length]}">${toFaDigits(idx + 1)}</span>
+            <div class="outline-content">
+              <div class="outline-head">
+                <span class="outline-title">${esc(st.title)}</span>
+                ${st.mins ? `<span class="outline-time">${toFaDigits(st.mins)} دقیقه</span>` : ''}
+              </div>
+              <p style="font-size:12px;color:var(--text-muted);line-height:1.75;">${esc(st.desc)}</p>
+            </div>
+          </div>
+        `).join('')}
+      </div>
+
+      <div class="grid-2 mt-2">
+        <button class="btn btn-primary" onclick="App.saveGeneratedSpeech()">${ICONS.plus} ذخیره در سخنرانی‌های آماده</button>
+        <button class="btn btn-outline" onclick="App.copyStructure()">${ICONS.copy} کپی کل نقشه</button>
+      </div>
+    `;
+  }
+
+  // ---------------- VIEW 7: AUDIENCES ----------------
+  function viewAudience() {
+    return `
+      <div class="pad view-enter">
+        <div class="card mb-3" style="background:var(--emerald-light);border-color:#BFE0D0;">
+          <div style="font-size:13px;font-weight:800;color:var(--emerald);">اصل طلایی مخاطب‌شناسی</div>
+          <p style="font-size:12px;color:var(--navy);margin-top:3px;">یک سخنرانی عالی زمانی اثرگذار است که «زبان، مثال و سطح استدلال» آن دقیقاً با دغدغه شنونده هماهنگ باشد.</p>
+        </div>
+        <div class="card-list">
+          ${APP_DATA.audiences.map(a => `
+            <div class="card">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;">
+                <h3 class="idea-title" style="margin:0;">${esc(a.name)}</h3>
+                <span class="badge teal">${esc(a.litLevel)}</span>
+              </div>
+              <div style="font-size:12px;color:var(--text);margin-bottom:6px;"><strong>شیوه بیان:</strong> ${esc(a.tone)}</div>
+              <div style="display:flex;flex-wrap:wrap;gap:5px;margin-bottom:7px;">
+                ${a.topics.map(t => `<span class="badge navy">${esc(t)}</span>`).join('')}
+              </div>
+              <div style="font-size:11.5px;background:var(--gold-soft);color:#755414;padding:7px 10px;border-radius:10px;">
+                <strong>نکته اجرایی:</strong> ${esc(a.tip)}
+              </div>
+              <div class="mt-2">
+                <button class="mini-btn primary" onclick="App.sendToStructure('موضوع متناسب با ${esc(a.name)}','${esc(a.name)}')">طراحی سخنرانی برای ${esc(a.name)}</button>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+    `;
+  }
+
+  // ---------------- VIEW 8: CALENDAR ----------------
+  function viewCalendar() {
+    const m = APP_DATA.jalaliMonth;
+    const dows = ['ش', 'ی', 'د', 'س', 'چ', 'پ', 'ج'];
+    const cells = [];
+    for (let i = 0; i < m.startOffset; i++) cells.push('<div class="cal-day empty"></div>');
+    for (let d = 1; d <= m.days; d++) {
+      const hasSes = state.sessions.some(s => Number(s.day) === d);
+      const hasOcc = Boolean(m.occasionDays[d]);
+      const cls = ['cal-day', d === m.today ? 'today' : '', d === filters.selectedCalDay ? 'selected' : ''].join(' ');
+      cells.push(`
+        <button class="${cls}" onclick="App.setFilter('selectedCalDay', ${d})">
+          <span>${toFaDigits(d)}</span>
+          ${(hasSes || hasOcc) ? `<span class="cal-dots">${hasSes ? '<span class="cal-dot"></span>' : ''}${hasOcc ? '<span class="cal-dot occ"></span>' : ''}</span>` : ''}
+        </button>
+      `);
+    }
+
+    const daySessions = state.sessions.filter(s => Number(s.day) === Number(filters.selectedCalDay));
+    const dayOcc = m.occasionDays[filters.selectedCalDay];
+
+    return `
+      <div class="pad view-enter">
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+            <strong style="font-size:14px;color:var(--navy);">${esc(m.name)}</strong>
+            <div style="display:flex;gap:8px;font-size:10.5px;color:var(--text-soft);">
+              <span>● جلسه</span>
+              <span style="color:var(--gold-dark);">● مناسبت</span>
+            </div>
+          </div>
+          <div class="cal-grid">
+            ${dows.map(d => `<div class="cal-dow">${d}</div>`).join('')}
+            ${cells.join('')}
+          </div>
+        </div>
+
+        <div class="section-head mt-3">
+          <h3 class="section-title"><span class="dot"></span>برنامه روز ${toFaDigits(filters.selectedCalDay)} ${esc(m.name)}</h3>
+          <button class="mini-btn primary" onclick="App.openAddSessionSheet(${filters.selectedCalDay})">${ICONS.plus} ثبت جلسه</button>
+        </div>
+
+        ${dayOcc ? `<div class="card mb-2" style="background:var(--gold-soft);border-color:#ECDAB0;font-size:12.5px;font-weight:700;color:var(--gold-dark);">مناسبت روز: ${esc(dayOcc)}</div>` : ''}
+
+        <div class="card-list">
+          ${daySessions.length ? daySessions.map(s => `
+            <div class="card" style="border-right:4px solid var(--teal);">
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <span class="badge teal">${ICONS.clock} ${esc(s.time)}</span>
+                <button class="icon-btn" style="width:28px;height:28px;color:var(--danger);" onclick="App.deleteSession('${s.id}')">${ICONS.trash}</button>
+              </div>
+              <div class="idea-title mt-1">${esc(s.title)}</div>
+              <div style="font-size:12px;color:var(--text-muted);">مکان: ${esc(s.location)} • مخاطب: ${esc(s.audience)}</div>
+              ${s.notes ? `<div style="font-size:11.5px;color:var(--text-soft);margin-top:5px;">یادداشت: ${esc(s.notes)}</div>` : ''}
+            </div>
+          `).join('') : `<div class="card" style="text-align:center;color:var(--text-soft);font-size:12px;">برای این روز جلسه‌ای ثبت نشده است.</div>`}
+        </div>
+
+        <div class="section-head mt-4">
+          <h3 class="section-title"><span class="dot"></span>تمام جلسات پیش رو (${toFaDigits(state.sessions.length)})</h3>
+        </div>
+        <div class="card-list">
+          ${state.sessions.slice().sort((a, b) => a.day - b.day).map(s => `
+            <div class="card" style="display:flex;align-items:center;gap:12px;" onclick="App.setFilter('selectedCalDay', ${s.day})">
+              <div style="min-width:44px;height:44px;border-radius:12px;background:var(--navy);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:800;">
+                <span style="font-size:15px;line-height:1;">${toFaDigits(s.day)}</span>
+                <span style="font-size:9px;opacity:0.8;">دی</span>
+              </div>
+              <div style="flex:1;min-width:0;">
+                <div style="font-size:13px;font-weight:700;color:var(--navy);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(s.title)}</div>
+                <div style="font-size:11px;color:var(--text-soft);">${esc(s.location)} • ساعت ${esc(s.time)}</div>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+    `;
+  }
+
+  // ---------------- VIEW 9: SPIRITUAL ----------------
+  function viewSpiritual() {
+    const types = ['همه', 'دعای روزانه', 'دعاهای کوتاه', 'زیارات مشهور', 'آیات آرامش‌بخش', 'اذکار روزانه', 'صلوات‌های ویژه', 'مناجات منتخب'];
+    const list = APP_DATA.spiritual.filter(sp => filters.spiritualType === 'همه' || sp.type === filters.spiritualType);
+    return `
+      <div class="pad view-enter">
+        <div class="chips-row">
+          ${types.map(t => `<button class="chip ${filters.spiritualType === t ? 'active' : ''}" onclick="App.setFilter('spiritualType','${t}')">${esc(t)}</button>`).join('')}
+        </div>
+        <div class="card-list mt-3">
+          ${list.map(sp => `
+            <div class="verse-card">
+              <span class="badge gold mb-2">${esc(sp.type)}</span>
+              <div class="idea-title">${esc(sp.title)}</div>
+              <div class="arabic-text mt-1">${esc(sp.arabic)}</div>
+              <div class="trans-text">${esc(sp.trans)}</div>
+              <div class="card-actions">
+                <span class="source-tag">${esc(sp.source)}</span>
+                <div class="action-group">
+                  <button class="mini-btn ${isBookmarked(sp.id) ? 'active' : ''}" onclick="App.toggleBookmark('${sp.id}','دعا')">${isBookmarked(sp.id) ? ICONS.bookmarkFill : ICONS.bookmark}</button>
+                  <button class="mini-btn" onclick="App.copyTextById('spiritual','${sp.id}')">${ICONS.copy} کپی</button>
+                </div>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+    `;
+  }
+
+  // ---------------- VIEW 10: PREACHER TOOLS ----------------
+  function viewTools() {
+    const tabs = [
+      { id: 'calc', label: 'زمان‌سنج' },
+      { id: 'check', label: 'چک‌لیست' },
+      { id: 'notes', label: 'یادداشت' },
+      { id: 'eval', label: 'ارزیابی' },
+      { id: 'qa', label: 'پرسش‌وپاسخ' }
+    ];
+    let body = '';
+
+    if (filters.toolsTab === 'calc') {
+      const mins = Math.max(1, Math.round(filters.calcWords / filters.calcPace));
+      body = `
+        <div class="card mt-3">
+          <h3 class="idea-title">محاسبه دقیق زمان سخنرانی</h3>
+          <p class="idea-desc mb-3">تعداد کلمات متن یا سرعت تقریبی گفتار خود را تنظیم کنید.</p>
+          <div class="field">
+            <label>تعداد کلمات متن: <strong>${toFaDigits(filters.calcWords)} کلمه</strong></label>
+            <input class="range-input" type="range" min="300" max="8000" step="100" value="${filters.calcWords}" oninput="App.setFilter('calcWords', Number(this.value))">
+          </div>
+          <div class="field">
+            <label>سرعت بیان: <strong>${toFaDigits(filters.calcPace)} کلمه در دقیقه</strong> (${filters.calcPace < 110 ? 'آرام و عمیق' : filters.calcPace > 135 ? 'تند و پرانرژی' : 'استاندارد منبر'})</label>
+            <input class="range-input" type="range" min="90" max="160" step="5" value="${filters.calcPace}" oninput="App.setFilter('calcPace', Number(this.value))">
+          </div>
+          <div style="background:linear-gradient(135deg,var(--navy),var(--teal-dark));color:#fff;border-radius:16px;padding:18px;text-align:center;">
+            <div style="font-size:12px;opacity:0.8;">زمان تقریبی سخنرانی شما</div>
+            <div style="font-size:32px;font-weight:800;color:#F4DC9A;">${toFaDigits(mins)} دقیقه</div>
+            <div style="font-size:11px;opacity:0.8;">پیشنهاد: ${toFaDigits(Math.max(2, Math.round(mins * 0.15)))} دقیقه برای مقدمه و ${toFaDigits(Math.max(2, Math.round(mins * 0.15)))} دقیقه برای جمع‌بندی</div>
+          </div>
+        </div>
+        <div class="card mt-3">
+          <h3 class="idea-title">فعالیت‌های فرهنگی مکمل جلسه</h3>
+          <ul style="padding-right:18px;font-size:12.5px;line-height:2;color:var(--text);">
+            ${APP_DATA.complementaryActivities.map(a => `<li>${esc(a)}</li>`).join('')}
+          </ul>
+        </div>
+      `;
+    } else if (filters.toolsTab === 'check') {
+      const done = APP_DATA.checklistItems.filter(i => state.checklist[i.id]).length;
+      const pct = Math.round((done / APP_DATA.checklistItems.length) * 100);
+      body = `
+        <div class="card mt-3">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+            <strong style="color:var(--navy);">چک‌لیست آمادگی پیش از منبر</strong>
+            <span class="badge emerald">${toFaDigits(pct)}٪ آماده</span>
+          </div>
+          <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
+        </div>
+        <div class="card-list mt-3">
+          ${APP_DATA.checklistItems.map(i => `
+            <div class="check-item ${state.checklist[i.id] ? 'done' : ''}" onclick="App.toggleCheck('${i.id}')">
+              <span class="check-box">${state.checklist[i.id] ? ICONS.check : ''}</span>
+              <span class="check-label" style="font-size:12.5px;line-height:1.7;">${esc(i.text)}</span>
+            </div>
+          `).join('')}
+        </div>
+        <button class="btn btn-outline btn-block mt-3" onclick="App.resetChecklist()">شروع مجدد چک‌لیست</button>
+      `;
+    } else if (filters.toolsTab === 'notes') {
+      body = `
+        <div class="section-head mt-3">
+          <h3 class="section-title"><span class="dot"></span>دفترچه یادداشت تبلیغی</h3>
+          <button class="mini-btn primary" onclick="App.openAddNoteSheet()">${ICONS.plus} یادداشت جدید</button>
+        </div>
+        <div class="card-list">
+          ${state.notes.length ? state.notes.map(n => `
+            <div class="card">
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <strong style="font-size:13px;color:var(--navy);">${esc(n.title)}</strong>
+                <button class="icon-btn" style="width:28px;height:28px;color:var(--danger);" onclick="App.deleteNote('${n.id}')">${ICONS.trash}</button>
+              </div>
+              <p class="idea-desc mt-1">${esc(n.body)}</p>
+              <div style="font-size:10.5px;color:var(--text-soft);margin-top:6px;">تاریخ ثبت: ${esc(n.date)}</div>
+            </div>
+          `).join('') : emptyStateHtml('هنوز یادداشتی ثبت نکرده‌اید', 'ایده‌های لحظه‌ای منبر را اینجا ذخیره کنید.')}
+        </div>
+        <div class="section-head mt-4">
+          <h3 class="section-title"><span class="dot"></span>فهرست سخنرانی‌های آماده (${toFaDigits(state.readySpeeches.length)})</h3>
+        </div>
+        <div class="card-list">
+          ${state.readySpeeches.map(r => `
+            <div class="card" style="border-right:4px solid var(--emerald);">
+              <div style="display:flex;justify-content:space-between;">
+                <strong style="font-size:13px;color:var(--navy);">${esc(r.title)}</strong>
+                <button class="icon-btn" style="width:26px;height:26px;color:var(--danger);" onclick="App.deleteReadySpeech('${r.id}')">${ICONS.trash}</button>
+              </div>
+              <div style="font-size:11.5px;color:var(--text-muted);margin-top:3px;">${esc(r.audience)} • ${esc(r.duration)}</div>
+              <div style="font-size:11.5px;color:var(--text-soft);margin-top:4px;">${esc(r.summary)}</div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    } else if (filters.toolsTab === 'eval') {
+      body = `
+        <div class="section-head mt-3">
+          <h3 class="section-title"><span class="dot"></span>ثبت تجربه و ارزیابی جلسات</h3>
+          <button class="mini-btn primary" onclick="App.openAddEvalSheet()">${ICONS.plus} ثبت ارزیابی</button>
+        </div>
+        <div class="card-list">
+          ${state.evaluations.map(ev => `
+            <div class="card">
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <strong style="font-size:13px;color:var(--navy);">${esc(ev.title)}</strong>
+                <span style="color:var(--gold);display:flex;gap:1px;">${'★'.repeat(ev.rating)}</span>
+              </div>
+              <p class="idea-desc mt-1"><strong>آموخته کلیدی:</strong> ${esc(ev.lesson)}</p>
+              <div style="font-size:10.5px;color:var(--text-soft);margin-top:5px;">${esc(ev.date)}</div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    } else if (filters.toolsTab === 'qa') {
+      body = `
+        <div class="card-list mt-3">
+          ${APP_DATA.qaBank.map(item => `
+            <div class="card">
+              <div class="idea-title">${esc(item.q)}</div>
+              <p class="idea-desc mt-1">${esc(item.a)}</p>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    return `
+      <div class="pad view-enter">
+        <div class="seg-tabs">
+          ${tabs.map(t => `<button class="seg-tab ${filters.toolsTab === t.id ? 'active' : ''}" onclick="App.setFilter('toolsTab','${t.id}')">${t.label}</button>`).join('')}
+        </div>
+        ${body}
+      </div>
+    `;
+  }
+
+  // ---------------- VIEW 11: CREATIVE FEATURES ----------------
+  function viewCreative() {
+    const ch = APP_DATA.creative.weeklyChallenge;
+    return `
+      <div class="pad view-enter">
+        <div class="package-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <span class="badge" style="background:rgba(201,162,75,0.25);color:#F4DC9A;">چالش هفتگی</span>
+            <span style="font-size:11px;color:#fff;">${esc(ch.reward)}</span>
+          </div>
+          <h3 style="font-size:16px;font-weight:800;margin-top:9px;">${esc(ch.title)}</h3>
+          <p style="font-size:12.5px;opacity:0.86;margin-top:4px;line-height:1.75;">${esc(ch.desc)}</p>
+          <ul style="padding-right:18px;font-size:12px;margin:10px 0;opacity:0.9;">
+            ${ch.steps.map(s => `<li>${esc(s)}</li>`).join('')}
+          </ul>
+          <button class="btn btn-gold btn-block" onclick="App.toggleChallenge()">
+            ${state.challengeDone ? ICONS.check + ' تکمیل شده — لغو؟' : 'قبول و ثبت تکمیل چالش'}
+          </button>
+        </div>
+
+        <div class="section-head mt-4"><h3 class="section-title"><span class="dot"></span>سخنرانی در ۵ دقیقه</h3></div>
+        <div class="card-list">
+          ${APP_DATA.creative.fiveMinSpeeches.map(s => `
+            <div class="card" style="border-right:4px solid var(--teal);">
+              <div class="idea-title">${esc(s.title)}</div>
+              <p class="idea-desc">${esc(s.point)}</p>
+            </div>
+          `).join('')}
+        </div>
+
+        <div class="section-head mt-4"><h3 class="section-title"><span class="dot"></span>یک آیه، چند ایده سخنرانی</h3></div>
+        <div class="verse-card">
+          <div class="arabic-text">${esc(APP_DATA.creative.oneVerseMultiIdeas.verse)}</div>
+          <ul style="padding-right:18px;font-size:12.5px;line-height:1.9;margin-top:6px;">
+            ${APP_DATA.creative.oneVerseMultiIdeas.ideas.map(i => `<li>${esc(i)}</li>`).join('')}
+          </ul>
+        </div>
+
+        <div class="section-head mt-4"><h3 class="section-title"><span class="dot"></span>یک روایت، چند کاربرد تربیتی</h3></div>
+        <div class="hadith-card">
+          <div style="font-weight:800;color:var(--navy);font-size:13px;">${esc(APP_DATA.creative.oneHadithMultiUses.hadith)}</div>
+          <ul style="padding-right:18px;font-size:12.5px;line-height:1.9;margin-top:6px;">
+            ${APP_DATA.creative.oneHadithMultiUses.uses.map(u => `<li>${esc(u)}</li>`).join('')}
+          </ul>
+        </div>
+
+        <div class="section-head mt-4"><h3 class="section-title"><span class="dot"></span>ایده‌های فضای مجازی و جلسات خانگی</h3></div>
+        <div class="card">
+          <strong style="font-size:12.5px;color:var(--teal-dark);">تبلیغ در فضای مجازی:</strong>
+          <ul style="padding-right:18px;font-size:12.5px;line-height:1.9;margin:4px 0 10px;">
+            ${APP_DATA.creative.socialMediaIdeas.map(i => `<li>${esc(i)}</li>`).join('')}
+          </ul>
+          <strong style="font-size:12.5px;color:var(--emerald);">موضوعات کمتر شنیده‌شده:</strong>
+          <ul style="padding-right:18px;font-size:12.5px;line-height:1.9;margin-top:4px;">
+            ${APP_DATA.creative.lessHeardTopics.map(i => `<li>${esc(i)}</li>`).join('')}
+          </ul>
+        </div>
+      </div>
+    `;
+  }
+
+  // ---------------- VIEW 12: SAVED ARCHIVE ----------------
+  function viewSaved() {
+    const entries = [];
+    state.bookmarks.forEach(id => {
+      const idea = APP_DATA.ideas.find(x => x.id === id);
+      if (idea) { entries.push({ type: 'ایده', id, title: idea.title, sub: idea.category, onClick: `App.openIdea('${id}')` }); return; }
+      const occ = APP_DATA.occasions.find(x => x.id === id);
+      if (occ) { entries.push({ type: 'مناسبت', id, title: occ.title, sub: occ.dateLabel, onClick: `App.openOccasion('${id}')` }); return; }
+      const v = APP_DATA.verses.find(x => x.id === id);
+      if (v) { entries.push({ type: 'آیه', id, title: v.trans, sub: v.ref, onClick: `App.copyTextById('verse','${id}')` }); return; }
+      const h = APP_DATA.hadiths.find(x => x.id === id);
+      if (h) { entries.push({ type: 'حدیث', id, title: h.trans, sub: h.ref, onClick: `App.copyTextById('hadith','${id}')` }); return; }
+      const s = APP_DATA.stories.find(x => x.id === id);
+      if (s) { entries.push({ type: 'حکایت', id, title: s.title, sub: s.category, onClick: `App.openStory('${id}')` }); return; }
+      const sp = APP_DATA.spiritual.find(x => x.id === id);
+      if (sp) { entries.push({ type: 'معنوی', id, title: sp.title, sub: sp.type, onClick: `App.copyTextById('spiritual','${id}')` }); }
+    });
+
+    const filtered = filters.savedType === 'همه' ? entries : entries.filter(e => e.type === filters.savedType);
+    const types = ['همه', 'ایده', 'مناسبت', 'آیه', 'حدیث', 'حکایت', 'معنوی'];
+
+    return `
+      <div class="pad view-enter">
+        <div class="chips-row">
+          ${types.map(t => `<button class="chip ${filters.savedType === t ? 'active' : ''}" onclick="App.setFilter('savedType','${t}')">${esc(t)}</button>`).join('')}
+        </div>
+        <div class="card-list mt-3">
+          ${filtered.length ? filtered.map(e => `
+            <div class="card card-interactive" onclick="${e.onClick}">
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <span class="badge gold">${esc(e.type)}</span>
+                <button class="mini-btn active" onclick="event.stopPropagation();App.toggleBookmark('${e.id}')">${ICONS.bookmarkFill} حذف</button>
+              </div>
+              <div class="idea-title mt-1">${esc(e.title)}</div>
+              <div style="font-size:11.5px;color:var(--text-soft);">${esc(e.sub)}</div>
+            </div>
+          `).join('') : emptyStateHtml('آرشیو شما خالی است', 'با زدن دکمه نشانک روی هر ایده، آیه یا روایت، آن را برای دسترسی سریع اینجا ذخیره کنید.')}
+        </div>
+      </div>
+    `;
+  }
+
+  function emptyStateHtml(title, desc) {
+    return `
+      <div class="empty-state">
+        <div class="empty-icon">${ICONS.book}</div>
+        <h4>${esc(title)}</h4>
+        <p>${esc(desc)}</p>
+      </div>
+    `;
+  }
+
+  // ---------------- Detail Sheets ----------------
+  function openIdea(id) {
+    const it = APP_DATA.ideas.find(x => x.id === id);
+    if (!it) return;
+    const body = `
+      <div class="idea-badges mb-2">
+        <span class="badge teal">${esc(it.category)}</span>
+        <span class="badge gold">${esc(it.difficulty)}</span>
+        <span class="badge navy">${esc(it.duration)}</span>
+      </div>
+      <div class="detail-block"><div class="detail-block-title">مخاطب هدف و محور اصلی</div><p><strong>مخاطب:</strong> ${esc(it.audience)}<br><strong>محور بحث:</strong> ${esc(it.axis)}</p></div>
+      <div class="detail-block"><div class="detail-block-title">زاویه ورود متفاوت</div><p>${esc(it.angle)}</p></div>
+      <div class="detail-block" style="background:var(--gold-soft);border-color:#ECDAB0;"><div class="detail-block-title" style="color:var(--gold-dark);">سؤال محوری شروع سخنرانی</div><p style="font-weight:700;color:var(--navy);">${esc(it.hookQuestion)}</p></div>
+      <div class="detail-block"><div class="detail-block-title">پیشنهاد مقدمه</div><p>${esc(it.intro)}</p></div>
+      <div class="detail-block"><div class="detail-block-title">آیات و روایات پیشنهادی</div><ul>${it.verses.map(v => `<li>${esc(v)}</li>`).join('')}${it.hadiths.map(h => `<li>${esc(h)}</li>`).join('')}</ul></div>
+      <div class="detail-block"><div class="detail-block-title">پرسش‌های تعاملی برای مخاطب</div><ul>${it.interactiveQuestions.map(q => `<li>${esc(q)}</li>`).join('')}</ul></div>
+      <div class="detail-block"><div class="detail-block-title">پیشنهاد جمع‌بندی</div><p>${esc(it.conclusion)}</p></div>
+    `;
+    const footer = `
+      <button class="btn btn-primary" style="flex:1;" onclick="App.closeSheet();App.sendToStructure('${esc(it.title)}','${esc(it.audience.split('،')[0])}')">طراحی ساختار</button>
+      <button class="mini-btn ${isBookmarked(it.id) ? 'active' : ''}" data-sheet-bm="${it.id}" style="padding:0 14px;" onclick="App.toggleBookmark('${it.id}','ایده')">${isBookmarked(it.id) ? ICONS.bookmarkFill + ' ذخیره شده' : ICONS.bookmark + ' ذخیره'}</button>
+    `;
+    openSheet(it.title, body, footer);
+  }
+
+  function openOccasion(id) {
+    const o = APP_DATA.occasions.find(x => x.id === id);
+    if (!o) return;
+    const body = `
+      <div class="occasion-banner">
+        <span class="badge" style="background:rgba(201,162,75,0.28);color:#F4DC9A;border:none;">${esc(o.dateLabel)} • ${esc(o.calendarType)}</span>
+        <div style="font-size:15px;font-weight:800;margin-top:6px;">${esc(o.title)}</div>
+        <div style="font-size:12px;opacity:0.86;margin-top:4px;">${esc(o.intro)}</div>
+      </div>
+      <div class="detail-block"><div class="detail-block-title">اهمیت تاریخی و دینی</div><p>${esc(o.importance)}</p></div>
+      <div class="detail-block"><div class="detail-block-title">موضوعات پیشنهادی سخنرانی</div><ul>${o.topics.map(t => `<li>${esc(t)}</li>`).join('')}</ul></div>
+      <div class="detail-block"><div class="detail-block-title">ایده‌های خلاقانه برای منبر</div><ul>${o.creativeIdeas.map(t => `<li>${esc(t)}</li>`).join('')}</ul></div>
+      <div class="detail-block"><div class="detail-block-title">آیات و روایات مرتبط</div><ul>${o.verses.map(v => `<li>${esc(v)}</li>`).join('')}${o.hadiths.map(h => `<li>${esc(h)}</li>`).join('')}</ul></div>
+      <div class="detail-block"><div class="detail-block-title">داستان / حکایت مستند</div><p>${esc(o.story)}</p></div>
+      <div class="detail-block"><div class="detail-block-title">پیشنهاد ساختار جلسه</div><ul>${o.outline.map(s => `<li>${esc(s)}</li>`).join('')}</ul></div>
+      <div class="detail-block"><div class="detail-block-title">پرسش‌های قابل طرح و فعالیت مکمل</div><p><strong>پرسش:</strong> ${esc(o.questions[0])}<br><strong>فعالیت مکمل:</strong> ${esc(o.activity)}</p></div>
+    `;
+    const footer = `
+      <button class="btn btn-primary" style="flex:1;" onclick="App.closeSheet();App.sendToStructure('${esc(o.title)}','عموم مردم')">ساخت نقشه منبر</button>
+      <button class="mini-btn ${isBookmarked(o.id) ? 'active' : ''}" data-sheet-bm="${o.id}" style="padding:0 14px;" onclick="App.toggleBookmark('${o.id}','مناسبت')">${isBookmarked(o.id) ? ICONS.bookmarkFill + ' ذخیره شده' : ICONS.bookmark + ' ذخیره'}</button>
+    `;
+    openSheet('جزئیات مناسبت', body, footer);
+  }
+
+  function openStory(id) {
+    const s = APP_DATA.stories.find(x => x.id === id);
+    if (!s) return;
+    openSheet(s.title, `
+      <div class="idea-badges mb-2"><span class="badge teal">${esc(s.category)}</span><span class="badge navy">${esc(s.source)}</span></div>
+      <div class="detail-block"><p style="font-size:13.5px;line-height:1.95;">${esc(s.text)}</p></div>
+      <div class="detail-block" style="background:var(--emerald-light);border-color:#BFE0D0;"><div class="detail-block-title" style="color:var(--emerald);">نکته و کاربرد تربیتی</div><p style="font-weight:700;color:var(--navy);">${esc(s.moral)}</p></div>
+    `, `
+      <button class="btn btn-primary" style="flex:1;" onclick="App.copyTextById('story','${s.id}')">${ICONS.copy} کپی داستان</button>
+      <button class="mini-btn ${isBookmarked(s.id) ? 'active' : ''}" data-sheet-bm="${s.id}" style="padding:0 14px;" onclick="App.toggleBookmark('${s.id}','داستان')">${isBookmarked(s.id) ? ICONS.bookmarkFill : ICONS.bookmark}</button>
+    `);
+  }
+
+  function openPackage(id) {
+    const p = APP_DATA.packages.find(x => x.id === id);
+    if (!p) return;
+    openSheet(p.title, `
+      <div class="idea-badges mb-2"><span class="badge gold">${esc(p.occasion)}</span><span class="badge teal">${esc(p.duration)}</span><span class="badge navy">${esc(p.audience)}</span></div>
+      <div class="detail-block"><div class="detail-block-title">محتویات بسته آماده</div><ul>${p.contents.map(c => `<li>${esc(c)}</li>`).join('')}</ul></div>
+    `, `
+      <button class="btn btn-primary" style="flex:1;" onclick="App.closeSheet();App.sendToStructure('${esc(p.title)}','${esc(p.audience.split(' ')[0])}')">شروع ویرایش ساختار</button>
+    `);
+  }
+
+  // ---------------- Form Sheets ----------------
+  function openAddSessionSheet(day) {
+    openSheet('ثبت جلسه سخنرانی جدید', `
+      <div class="field"><label>موضوع جلسه</label><input id="ns-title" class="input" placeholder="مثلاً: اخلاق در خانواده"></div>
+      <div class="grid-2">
+        <div class="field"><label>روز ماه دی</label><input id="ns-day" class="input" type="number" min="1" max="30" value="${day}"></div>
+        <div class="field"><label>ساعت</label><input id="ns-time" class="input" value="۱۹:۰۰"></div>
+      </div>
+      <div class="field"><label>مخاطب</label><select id="ns-aud" class="select">${APP_DATA.audiences.map(a => `<option>${esc(a.name)}</option>`).join('')}</select></div>
+      <div class="field"><label>مکان</label><input id="ns-loc" class="input" placeholder="نام مسجد، هیئت یا دانشگاه"></div>
+      <div class="field"><label>یادداشت</label><textarea id="ns-note" class="textarea" placeholder="نکته یادآوری پیش از جلسه..."></textarea></div>
+    `, `<button class="btn btn-primary btn-block" onclick="App.submitSession()">ذخیره جلسه در تقویم</button>`);
+  }
+
+  function submitSession() {
+    const title = document.getElementById('ns-title').value.trim();
+    const day = Math.min(30, Math.max(1, Number(document.getElementById('ns-day').value) || 1));
+    const time = document.getElementById('ns-time').value.trim() || '۱۹:۰۰';
+    const audience = document.getElementById('ns-aud').value;
+    const location = document.getElementById('ns-loc').value.trim() || 'تعیین‌نشده';
+    const notes = document.getElementById('ns-note').value.trim();
+    if (!title) { toast('لطفاً موضوع جلسه را وارد کنید', 'error'); return; }
+    state.sessions.push({ id: 'ses-' + Date.now(), day, title, audience, location, time, notes });
+    filters.selectedCalDay = day;
+    saveState();
+    closeSheet();
+    toast('جلسه با موفقیت ثبت شد', 'success');
+    render();
+  }
+
+  function openAddNoteSheet() {
+    openSheet('یادداشت جدید تبلیغی', `
+      <div class="field"><label>عنوان یادداشت</label><input id="nn-title" class="input" placeholder="عنوان کوتاه..."></div>
+      <div class="field"><label>متن یادداشت</label><textarea id="nn-body" class="textarea" placeholder="ایده، آیه، خاطره یا نکته منبری..."></textarea></div>
+    `, `<button class="btn btn-primary btn-block" onclick="App.submitNote()">ذخیره یادداشت</button>`);
+  }
+
+  function submitNote() {
+    const title = document.getElementById('nn-title').value.trim();
+    const body = document.getElementById('nn-body').value.trim();
+    if (!title || !body) { toast('عنوان و متن را کامل کنید', 'error'); return; }
+    state.notes.unshift({ id: 'n-' + Date.now(), title, body, date: '۱۴۰۵/۱۰/۰۹' });
+    saveState();
+    closeSheet();
+    toast('یادداشت ذخیره شد', 'success');
+    render();
+  }
+
+  function openAddEvalSheet() {
+    openSheet('ثبت ارزیابی و تجربه جلسه', `
+      <div class="field"><label>عنوان جلسه</label><input id="ne-title" class="input" placeholder="نام یا موضوع جلسه"></div>
+      <div class="field"><label>امتیاز اثربخشی (۱ تا ۵)</label><select id="ne-rate" class="select"><option value="5">۵ — عالی</option><option value="4">۴ — خیلی خوب</option><option value="3">۳ — متوسط</option><option value="2">۲ — نیازمند بازنگری</option></select></div>
+      <div class="field"><label>آموخته کلیدی و نکته بهبود</label><textarea id="ne-lesson" class="textarea" placeholder="چه چیزی خوب پیش رفت و چه چیزی را جلسه بعد بهتر می‌کنم؟"></textarea></div>
+    `, `<button class="btn btn-primary btn-block" onclick="App.submitEval()">ثبت ارزیابی</button>`);
+  }
+
+  function submitEval() {
+    const title = document.getElementById('ne-title').value.trim();
+    const rating = Number(document.getElementById('ne-rate').value) || 4;
+    const lesson = document.getElementById('ne-lesson').value.trim();
+    if (!title || !lesson) { toast('عنوان و آموخته کلیدی را وارد کنید', 'error'); return; }
+    state.evaluations.unshift({ id: 'ev-' + Date.now(), title, rating, lesson, date: '۱۴۰۵/۱۰/۰۹' });
+    saveState();
+    closeSheet();
+    toast('ارزیابی ثبت شد', 'success');
+    render();
+  }
+
+  // ---------------- Structure Generator Logic ----------------
+  function generateStructure() {
+    const topic = (filters.structForm.topic || '').trim();
+    if (!topic) { toast('لطفاً موضوع سخنرانی را وارد کنید', 'error'); return; }
+    filters.structLoading = true;
+    render();
+    setTimeout(() => {
+      const dur = Number(filters.structForm.duration) || 25;
+      const aud = filters.structForm.audience || 'عموم مردم';
+      const introM = Math.max(2, Math.round(dur * 0.14));
+      const refM = Math.max(2, Math.round(dur * 0.12));
+      const axisM = Math.max(3, Math.round(dur * 0.14));
+      const storyM = Math.max(2, Math.round(dur * 0.14));
+      const endM = Math.max(2, dur - (introM + refM + axisM * 3 + storyM));
+      const randVerse = APP_DATA.verses[topic.length % APP_DATA.verses.length];
+      const randHadith = APP_DATA.hadiths[topic.length % APP_DATA.hadiths.length];
+      const randStory = APP_DATA.stories[topic.length % APP_DATA.stories.length];
+
+      filters.structResult = {
+        title: topic,
+        audience: aud,
+        duration: dur,
+        steps: [
+          { title: 'عنوان سخنرانی', desc: `«${topic}» با رویکرد کاربردی ویژه ${aud}` },
+          { title: 'هدف اصلی', desc: `ایجاد تغییر نگرش و ارائه یک گام عملی ساده برای ${aud}.` },
+          { title: 'مسئله محوری', desc: `چرا موضوع «${topic}» امروز به یکی از دغدغه‌های واقعی مخاطب تبدیل شده است؟` },
+          { title: 'مقدمه و طرح مسئله', mins: introM, desc: 'شروع با یک پرسش درگیرکننده، همدلی با دغدغه شنونده و بیان اهمیت موضوع.' },
+          { title: 'آیه یا روایت محوری', mins: refM, desc: `${randVerse.ref}: «${randVerse.trans}» | ${randHadith.speaker}: «${randHadith.trans}» (${randHadith.ref})` },
+          { title: 'محور اول سخنرانی', mins: axisM, desc: 'تبیین ریشه‌ها، اصلاح یک باور یا برداشت نادرست رایج درباره موضوع.' },
+          { title: 'محور دوم سخنرانی', mins: axisM, desc: 'ارائه زاویه نگاه قرآن و سیره اهل‌بیت (ع) با استدلال روان و شفاف.' },
+          { title: 'محور سوم سخنرانی', mins: axisM, desc: 'پاسخ به یک چالش یا پرسش احتمالی ذهن مخاطب و نشان دادن مسیر عمل.' },
+          { title: 'مثال و داستان مرتبط', mins: storyM, desc: `${randStory.title} (${randStory.source}): ${randStory.moral}` },
+          { title: 'نکات کاربردی', desc: 'معرفی ۲ یا ۳ اقدام کوچک روزانه که از امشب قابل اجرا هستند.' },
+          { title: 'پرسش تعاملی', desc: `اگر بخواهید همین هفته فقط یک قدم در موضوع «${topic}» بردارید، آن قدم چیست؟` },
+          { title: 'جمع‌بندی', mins: Math.max(1, Math.round(endM / 2)), desc: 'مرور سریع سه محور اصلی در سه جمله کوتاه و ماندگار.' },
+          { title: 'پیام نهایی', mins: Math.max(1, endM - Math.round(endM / 2)), desc: 'پایان با امیدآفرینی، دعای مرتبط و یادآوری رحمت الهی.' }
+        ]
+      };
+      filters.structLoading = false;
+      render();
+      toast('نقشه سخنرانی آماده شد', 'success');
+    }, 480);
+  }
+
+  function saveGeneratedSpeech() {
+    if (!filters.structResult) return;
+    state.readySpeeches.unshift({
+      id: 'rs-' + Date.now(),
+      title: filters.structResult.title,
+      audience: filters.structResult.audience,
+      duration: toFaDigits(filters.structResult.duration) + ' دقیقه',
+      date: '۱۴۰۵/۱۰/۰۹',
+      summary: 'ساختار ۱۳ بخشی زمان‌بندی‌شده'
+    });
+    saveState();
+    toast('در سخنرانی‌های آماده ذخیره شد', 'success');
+  }
+
+  function copyStructure() {
+    if (!filters.structResult) return;
+    const text = `نقشه سخنرانی: ${filters.structResult.title}\nمخاطب: ${filters.structResult.audience} | زمان: ${filters.structResult.duration} دقیقه\n\n` +
+      filters.structResult.steps.map((s, i) => `${i + 1}. ${s.title}${s.mins ? ` (${s.mins} دقیقه)` : ''}: ${s.desc}`).join('\n');
+    copyText(text);
+  }
+
+  // ---------------- Public Actions ----------------
+  function render() {
+    renderHeader();
+    renderBottomNav();
+    const body = document.getElementById('app-body');
+    const views = {
+      home: viewHome,
+      ideas: viewIdeas,
+      occasions: viewOccasions,
+      library: viewLibrary,
+      more: viewMore,
+      structure: viewStructure,
+      audience: viewAudience,
+      calendar: viewCalendar,
+      spiritual: viewSpiritual,
+      tools: viewTools,
+      creative: viewCreative,
+      saved: viewSaved
+    };
+    const fn = views[currentView] || viewHome;
+    body.innerHTML = fn();
+
+    // Update desktop sidebar live stat
+    const bmEl = document.getElementById('stat-bm');
+    if (bmEl) bmEl.textContent = toFaDigits(state.bookmarks.length);
+  }
+
+  window.App = {
+    init() {
+      render();
+      document.getElementById('sheet-backdrop').addEventListener('click', (e) => {
+        if (e.target.id === 'sheet-backdrop') closeSheet();
+      });
+      const frameBtn = document.getElementById('toggle-frame-btn');
+      if (frameBtn) {
+        frameBtn.addEventListener('click', () => document.getElementById('stage').classList.toggle('fullscreen'));
+      }
+      const restoreBtn = document.getElementById('restore-frame-btn');
+      if (restoreBtn) {
+        restoreBtn.addEventListener('click', () => document.getElementById('stage').classList.remove('fullscreen'));
+      }
+      const resetBtn = document.getElementById('reset-data-btn');
+      if (resetBtn) {
+        resetBtn.addEventListener('click', () => {
+          localStorage.removeItem(STORAGE_KEY);
+          state = loadState();
+          toast('داده‌ها به حالت اولیه بازگردانده شدند', 'success');
+          render();
+        });
+      }
+    },
+    go,
+    goBack,
+    closeSheet,
+    toggleBookmark,
+    copyTextDirect: copyText,
+    copyTextById(type, id) {
+      if (type === 'verse') {
+        const v = APP_DATA.verses.find(x => x.id === id);
+        if (v) copyText(`${v.arabic}\n${v.trans}\n(${v.ref})`);
+      } else if (type === 'hadith') {
+        const h = APP_DATA.hadiths.find(x => x.id === id);
+        if (h) copyText(`${h.arabic}\n${h.trans}\n${h.speaker} — ${h.ref}`);
+      } else if (type === 'story') {
+        const s = APP_DATA.stories.find(x => x.id === id);
+        if (s) copyText(`${s.title}\n${s.text}\nپیام: ${s.moral}\n(${s.source})`);
+      } else if (type === 'intro') {
+        const i = APP_DATA.intros.find(x => x.id === id);
+        if (i) copyText(i.text);
+      } else if (type === 'spiritual') {
+        const sp = APP_DATA.spiritual.find(x => x.id === id);
+        if (sp) copyText(`${sp.title}\n${sp.arabic}\n${sp.trans}\n(${sp.source})`);
+      } else if (type === 'youth') {
+        const t = APP_DATA.youthIdeas[Number(id)];
+        if (t) copyText(t);
+      } else if (type === 'family') {
+        const t = APP_DATA.familyTopics[Number(id)];
+        if (t) copyText(t);
+      }
+    },
+    setFilter(key, val) {
+      filters[key] = val;
+      render();
+      // Keep focus on search input after re-render
+      if (key.endsWith('Query')) {
+        const inp = document.querySelector('.search-input');
+        if (inp) {
+          inp.focus();
+          const len = inp.value.length;
+          inp.setSelectionRange(len, len);
+        }
+      }
+    },
+    openLibraryTab(tab) {
+      filters.libTab = tab;
+      filters.libQuery = '';
+      go('library');
+    },
+    openIdeasTab(tab) {
+      filters.ideasTab = tab;
+      go('ideas');
+    },
+    openIdea,
+    openOccasion,
+    openStory,
+    openPackage,
+    addReadySpeech(ideaId) {
+      const it = APP_DATA.ideas.find(x => x.id === ideaId);
+      if (!it) return;
+      if (state.readySpeeches.some(r => r.title === it.title)) {
+        toast('این موضوع قبلاً در برنامه شما هست');
+        return;
+      }
+      state.readySpeeches.unshift({
+        id: 'rs-' + Date.now(),
+        title: it.title,
+        audience: it.audience,
+        duration: it.duration,
+        date: '۱۴۰۵/۱۰/۰۹',
+        summary: it.summary
+      });
+      saveState();
+      toast('به سخنرانی‌های آماده اضافه شد', 'success');
+    },
+    deleteReadySpeech(id) {
+      state.readySpeeches = state.readySpeeches.filter(r => r.id !== id);
+      saveState();
+      toast('از فهرست حذف شد');
+      render();
+    },
+    sendToStructure(topic, audience) {
+      filters.structForm.topic = topic;
+      filters.structForm.audience = audience || 'عموم مردم';
+      filters.structResult = null;
+      go('structure');
+      generateStructure();
+    },
+    updateStructForm(key, val) {
+      filters.structForm[key] = val;
+    },
+    generateStructure,
+    saveGeneratedSpeech,
+    copyStructure,
+    openAddSessionSheet,
+    submitSession,
+    deleteSession(id) {
+      state.sessions = state.sessions.filter(s => s.id !== id);
+      saveState();
+      toast('جلسه حذف شد');
+      render();
+    },
+    openAddNoteSheet,
+    submitNote,
+    deleteNote(id) {
+      state.notes = state.notes.filter(n => n.id !== id);
+      saveState();
+      toast('یادداشت حذف شد');
+      render();
+    },
+    openAddEvalSheet,
+    submitEval,
+    toggleCheck(id) {
+      state.checklist[id] = !state.checklist[id];
+      saveState();
+      render();
+    },
+    resetChecklist() {
+      state.checklist = {};
+      saveState();
+      toast('چک‌لیست بازنشانی شد');
+      render();
+    },
+    toggleChallenge() {
+      state.challengeDone = !state.challengeDone;
+      saveState();
+      toast(state.challengeDone ? 'آفرین! چالش هفته تکمیل شد' : 'وضعیت چالش تغییر کرد', state.challengeDone ? 'success' : '');
+      render();
+    }
+  };
+
+  document.addEventListener('DOMContentLoaded', () => window.App.init());
+})();
+
+  </script>
+</body>
+</html>
